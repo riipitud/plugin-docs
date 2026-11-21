@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halation · HLSLens documentation</title>
+  <meta name="description" content="Film-style halation in HLSLens and how it differs from bloom.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <span class="wordmark"><b>HLSL</b>ens</span>
+      <span class="brand-sub">Documentation</span>
+    </a>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Documentation">
+      <p class="nav-group">Getting started</p>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="installation.html">Installation</a></li>
+      </ul>
+      <p class="nav-group">Effects</p>
+      <ul>
+        <li><a href="lens-flares.html">Lens flares</a></li>
+        <li><a href="bloom.html">Bloom</a></li>
+        <li><a href="halation.html" aria-current="page">Halation</a>
+          <ul class="on-page">
+            <li><a href="#halation-or-bloom">Halation or bloom?</a></li>
+            <li><a href="#example">Example</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <main>
+      <p class="kicker">Effects</p>
+      <h1>Halation</h1>
+
+<p class="lead">Halation is the red-orange glow you see around very bright lights on film.</p>
+
+<p>It comes from the film itself. Light passes through the film, bounces off the back of it and exposes the film a second time, so a soft glow appears around the brightest spots. HLSLens recreates that look.</p>
+<p>The glow is deep red around lights that are only just bright enough and turns orange around the really bright ones. It doesn't simply copy the color of the light: you choose the glow colors yourself.</p>
+<p>Halation works really well with <a href="bloom.html">bloom</a>. It is also great for creating dreamy scenes.</p>
+<div class="glance">
+<dl>
+<dt>Where to find it</dt>
+<dd>The Post Process Volume's Details panel. Every setting has a tooltip in the editor.</dd>
+<dt>Cost</dt>
+<dd>Almost free. It reuses the bloom texture.</dd>
+<dt>Works with</dt>
+<dd>Bloom. Halation is built from it.</dd>
+</dl>
+</div>
+<h2 id="halation-or-bloom">Halation or bloom?</h2>
+<p>It is easy to mistake halation for an orange bloom, but they are different effects. Bloom is light scattering in a lens or your eye. Halation is light bouncing around inside film. You can use both together.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Bloom</th>
+<th>Halation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Imitates</strong></td>
+<td>A lens or an eye</td>
+<td>Film</td>
+</tr>
+<tr>
+<td><strong>Color</strong></td>
+<td>Takes the color of the light</td>
+<td>Mostly its own red-orange color</td>
+</tr>
+<tr>
+<td><strong>Which lights</strong></td>
+<td>Everything bright. A threshold is optional.</td>
+<td>Only lights above its own threshold</td>
+</tr>
+<tr>
+<td><strong>Brightness</strong></td>
+<td>One color at any brightness</td>
+<td>Shifts from red to orange as lights get hotter</td>
+</tr>
+<tr>
+<td><strong>Bright backgrounds</strong></td>
+<td>Doesn't care what is behind it</td>
+<td>Fades out over bright backgrounds</td>
+</tr>
+</tbody>
+</table></div>
+<p>Halation also looks at what is around the light. The light itself hides the glow, so you only see it on the darker pixels next to it. That is why it looks like a halo around a light and not a tint on top of it.</p>
+<aside class="callout tip">
+<p class="callout-title">Tip</p>
+<p>Halation works best in dark or night scenes with strong lights against dark surroundings: street lamps, neon, headlights, fire and windows. Keep it subtle. It is not very useful in bright daytime scenes, where it fades out anyway.</p>
+</aside>
+<aside class="callout note">
+<p class="callout-title">Note</p>
+<p>Halation is built from the bloom texture, so its size and shape follow your bloom settings. It also checks the blurred bloom, not the raw pixels. Tiny lights get diluted and may need a lower threshold, and exposure changes which lights qualify.</p>
+</aside>
+<h2 id="example">Example</h2>
+<div class="grid">
+<figure>
+  <!-- Replace with: assets/images/halation/with.png -->
+  <img src="assets/placeholder.svg" alt="Scene with halation">
+  <figcaption>With halation</figcaption>
+</figure>
+<figure>
+  <!-- Replace with: assets/images/halation/without.png -->
+  <img src="assets/placeholder.svg" alt="Scene without halation">
+  <figcaption>Without halation</figcaption>
+</figure>
+</div>
+
+      <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="bloom.html"><span>Previous</span>Bloom</a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
