@@ -27,7 +27,7 @@
         <li><a href="quick-start.html" aria-current="page">Quick start</a>
           <ul class="on-page">
             <li><a href="#1-add-the-volume">1. Add the volume</a></li>
-            <li><a href="#2-enable-the-effects-you-want">2. Enable the effects you want</a></li>
+            <li><a href="#2-turn-on-the-effects-you-want">2. Turn on the effects you want</a></li>
             <li><a href="#3-turn-hlslens-on-or-off-at-runtime">3. Turn HLSLens on or off at runtime</a></li>
           </ul>
         </li>
@@ -46,6 +46,7 @@
       <ul>
         <li><a href="tonemapper.html">Tonemapper</a></li>
         <li><a href="lut-blending.html">LUT blending</a></li>
+        <li><a href="local-exposure.html">Local exposure</a></li>
       </ul>
       <p class="nav-group">Reference</p>
       <ul>
@@ -60,23 +61,24 @@
       <p class="kicker">Getting started</p>
       <h1>Quick start</h1>
 
-<p>Three steps take you from a fresh install to a working setup.</p>
+<p>From a fresh install to a working setup in three steps.</p>
 <h2 id="1-add-the-volume">1. Add the volume</h2>
-<p>HLSLens adds a new volume called <strong>Advanced Post Process Volume</strong>. Search for it by name in the <strong>Place Actors</strong> panel, or find it in the plugin's content folder, and add it to your level.</p>
-<p>It works like the engine's own Post Process Volume. Move, resize and stack it, let several volumes overlap, or tick <strong>Infinite Extent (Unbound)</strong> in the Details panel to affect the whole level.</p>
+<p>Search for <strong>Advanced Post Process Volume</strong> in the Place Actors panel and drag it into your level.</p>
+<p>It works like the engine's own Post Process Volume. You can move it, resize it, stack several and let them overlap. Tick <strong>Infinite Extent (Unbound)</strong> in the Details panel if it should affect the whole level, which is what most people want for their main volume.</p>
 <aside class="callout warning">
 <p class="callout-title">Your level needs an Advanced Post Process Volume</p>
 <p>Without one, the custom effects have nothing to read their settings from, and the scene can look distorted or oversaturated.</p>
 </aside>
-<h2 id="2-enable-the-effects-you-want">2. Enable the effects you want</h2>
-<p>Every effect is configured in the volume's Details panel. Setup is the same in singleplayer and multiplayer projects.</p>
-<aside class="callout warning">
-<p class="callout-title">Some effects start disabled</p>
-<p><strong>Film Grain</strong>, <strong>Chromatic Aberration</strong> and <strong>Lens Distortion</strong> are disabled by default (intensity <code>0.0</code>). Raise the intensity above <code>0.0</code> to enable them.</p>
-<p>At exactly <code>0.0</code> the effect does not run and costs nothing. Any small value, such as <code>0.05</code>, has the full performance cost of the effect.</p>
+<p>A new volume comes ready to use. It already has the Classic Prime <a href="lens-flares.html#profile-and-volume">lens flare profile</a> and a material called <code>M_EnginePPDisabler</code> in its <strong>Blendables</strong> list. It's part of how HLSLens takes over from the engine's post-processing, so leave it there.</p>
+<h2 id="2-turn-on-the-effects-you-want">2. Turn on the effects you want</h2>
+<p>Everything is set in the volume's Details panel. Setup is the same in singleplayer and multiplayer projects.</p>
+<p>Bloom, lens flares, halation and a light vignette are on from the start. <strong>Film Grain</strong>, <strong>Chromatic Aberration</strong> and <strong>Lens Distortion</strong> are off (intensity 0.0), so raise their intensity to turn them on.</p>
+<aside class="callout note">
+<p class="callout-title">0.0 means off, anything else means on</p>
+<p>At exactly 0.0 an effect doesn't run and costs nothing. Even a tiny value like 0.05 has the full cost of the effect, so set unused effects back to 0.0 rather than just very low.</p>
 </aside>
 <h2 id="3-turn-hlslens-on-or-off-at-runtime">3. Turn HLSLens on or off at runtime</h2>
-<p>You can disable and re-enable the plugin without restarting the editor:</p>
+<p>You can switch the plugin off and on without restarting the editor, which is handy for before/after comparisons:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -87,19 +89,19 @@
 <tbody>
 <tr>
 <td><code>r.HLSLens.Enable 0</code></td>
-<td>Disables the plugin. Your Advanced Post Process Volumes stay in the level.</td>
+<td>Turns HLSLens off. Your volumes stay in the level.</td>
 </tr>
 <tr>
 <td><code>r.HLSLens.Enable 1</code></td>
-<td>Re-enables it.</td>
+<td>Turns it back on.</td>
 </tr>
 </tbody>
 </table></div>
 <aside class="callout warning">
-<p class="callout-title">Also hide your volumes</p>
-<p>When you disable the plugin this way, also hide or disable your Advanced Post Process Volumes. The engine's native post-processing was not designed around HLSLens' settings, and running both together can make the scene look darker than it should.</p>
+<p class="callout-title">Hide the volumes too</p>
+<p>When you turn HLSLens off this way, also hide or disable your Advanced Post Process Volumes. The engine's post-processing wasn't made for HLSLens' settings, and running both can make the scene look darker than it should.</p>
 </aside>
-<p>More commands are listed under <a href="console-variables.html">Console variables</a>.</p>
+<p>More commands are under <a href="console-variables.html">Console variables</a>. From here, the <a href="lens-flares.html">Lens flares</a> and <a href="bloom.html">Bloom</a> pages are good places to continue.</p>
 
       <nav class="pager" aria-label="Previous and next page">
       <a class="prev" href="installation.html"><span>Previous</span>Installation</a>

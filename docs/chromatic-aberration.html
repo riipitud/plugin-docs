@@ -34,7 +34,7 @@
         <li><a href="chromatic-aberration.html" aria-current="page">Chromatic aberration</a>
           <ul class="on-page">
             <li><a href="#basic-and-spectral">Basic and Spectral</a></li>
-            <li><a href="#controlling-the-fringe">Controlling the fringe</a></li>
+            <li><a href="#settings">Settings</a></li>
             <li><a href="#depth-masking">Depth masking</a></li>
           </ul>
         </li>
@@ -46,6 +46,7 @@
       <ul>
         <li><a href="tonemapper.html">Tonemapper</a></li>
         <li><a href="lut-blending.html">LUT blending</a></li>
+        <li><a href="local-exposure.html">Local exposure</a></li>
       </ul>
       <p class="nav-group">Reference</p>
       <ul>
@@ -60,23 +61,22 @@
       <p class="kicker">Effects</p>
       <h1>Chromatic aberration</h1>
 
-<p class="lead">Chromatic aberration is the colored fringing you see near the edges of a photo.</p>
-
-<p>A real lens bends each color of light by a slightly different amount, so red, green and blue don't land in exactly the same spot. You get thin colored edges around bright things, and they get stronger toward the corners. HLSLens recreates this and gives you much more control over where it shows.</p>
-<p>Bloom and halation come from a separate texture, so the glow itself has no fringe. Bright lights fringe at their real brightness.</p>
+<p>Chromatic aberration is the colored fringing you see near the edges of a photo. A real lens bends each color of light by a slightly different amount, so red, green and blue don't land in exactly the same place. You get thin colored edges around bright and high-contrast things, and they get stronger toward the corners.</p>
+<p>HLSLens recreates that with a lot more control over the look, and it can limit the effect to a distance range so only the background fringes.</p>
+<p>Bloom and halation are added from a separate texture, so the glow itself doesn't get a fringe. Bright lights fringe at their real brightness.</p>
 <div class="glance">
 <dl>
-<dt>Modes</dt>
-<dd>Basic and Spectral</dd>
+<dt>Where to find it</dt>
+<dd>The Chromatic aberration category on the volume</dd>
 <dt>Default</dt>
-<dd>Off. Raise Intensity above 0 to turn it on.</dd>
+<dd>Off. Raise Chroma Intensity above 0 to turn it on.</dd>
 <dt>Cost</dt>
-<dd>Basic is cheap. Spectral costs more, and depth masking adds a small extra pass.</dd>
+<dd>Basic is cheap. Spectral costs a bit more, and depth masking adds a small extra pass.</dd>
 </dl>
 </div>
 <h2 id="basic-and-spectral">Basic and Spectral</h2>
-<p><strong>Basic</strong> is the engine's familiar aberration. Red and blue are pushed apart and green stays put, so you get sharp, separate color edges. It is the cheapest option.</p>
-<p><strong>Spectral</strong> is HLSLens' own mode. The colors blend into smooth, continuous fringes instead of three separate copies of the image. It costs more, but it looks much closer to a real lens and gives you more control. It is the only mode with <strong>Chroma Blur</strong>.</p>
+<p><strong>Spectral</strong> is the default and it's HLSLens' own mode. The colors blend into smooth, continuous fringes, more like a rainbow smear than three copies of the image. The stronger the fringe, the more it's spread out, so strong aberration also looks softer. It looks a lot closer to a real lens.</p>
+<p><strong>Basic</strong> is the engine's familiar aberration. Red and blue are pushed apart and green stays where it is, so you get sharp, separate color edges. It's the cheapest option.</p>
 <div class="grid">
 <figure>
   <!-- Replace with: assets/images/chromatic-aberration/basic.png -->
@@ -89,67 +89,53 @@
   <figcaption>Spectral</figcaption>
 </figure>
 </div>
-<h2 id="controlling-the-fringe">Controlling the fringe</h2>
-<p>By default the effect is strongest at the corners and fades toward the center, like on a real lens. These settings change that.</p>
+<h2 id="settings">Settings</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Setting</th>
 <th>What it does</th>
+<th>Default</th>
 <th>Range</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Intensity</td>
-<td>How strong the fringing is. <code>0</code> is off. Negative values swap the fringe colors.</td>
+<td>Chroma Mode</td>
+<td>Spectral or Basic.</td>
+<td>Spectral</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Chroma Intensity</td>
+<td>How far the colors are pushed apart. <code>0</code> is off. Negative values swap the fringe colors.</td>
+<td>0</td>
 <td>−10 to 10</td>
 </tr>
 <tr>
-<td>Fringe Balance</td>
-<td>Which colors the fringe has. <code>0</code> is red and blue, <code>0.5</code> is red and cyan, <code>1</code> is purple and green.</td>
-<td>0 to 1</td>
-</tr>
-<tr>
-<td>Start Offset</td>
-<td>How far from the center the fringing starts. <code>0</code> is the whole screen, <code>0.8</code> is only the extreme edges.</td>
-<td>0 to 0.8</td>
-</tr>
-<tr>
-<td>Transition Width</td>
-<td>How softly it fades in after the start. <code>0</code> is a hard edge.</td>
-<td>0 to 1</td>
-</tr>
-<tr>
-<td>Center Strength</td>
-<td>How strong it is in the center. <code>0</code> is nothing, <code>1</code> is the same everywhere. Set Start Offset to <code>0</code> too if you want the whole screen affected.</td>
+<td>Chroma Fringe Balance</td>
+<td>Which colors the fringe has. <code>0</code> is red and blue, <code>0.5</code> red and cyan, <code>1</code> purple and green.</td>
+<td>0</td>
 <td>0 to 1</td>
 </tr>
 <tr>
 <td>Distance Falloff Exponent</td>
-<td>How fast the fringe grows toward the corners. <code>1</code> is linear, like a real lens. Higher values grow more slowly.</td>
+<td>How the fringe grows from the center toward the corners. <code>1</code> grows evenly, like a real lens. Higher values keep the center clean longer and push the effect out to the edges.</td>
+<td>2</td>
 <td>1 to 4</td>
 </tr>
 <tr>
-<td>Anamorphic Ratio</td>
+<td>Chroma Anamorphic Ratio</td>
 <td>Stretches the fringes. Above <code>1</code> gives stronger horizontal fringes, below <code>1</code> stronger vertical ones.</td>
+<td>1</td>
 <td>0.5 to 2</td>
-</tr>
-<tr>
-<td>Chroma Blur</td>
-<td>Smears the fringe outward from the center. Spectral only.</td>
-<td>0 to 3</td>
-</tr>
-<tr>
-<td>Max Samples</td>
-<td>How smooth the blur is. Higher costs more GPU time. Spectral only.</td>
-<td>4 to 12</td>
 </tr>
 </tbody>
 </table></div>
+<p>The center of the screen always stays clean, the effect fades out right around it.</p>
 <aside class="callout tip">
 <p class="callout-title">Tip</p>
-<p>Try an <strong>Anamorphic Ratio</strong> above <code>1</code>. The fringes stretch sideways, which gives the effect a cinema-lens look.</p>
+<p>Try an Anamorphic Ratio above 1. The fringes stretch sideways, which gives a cinema-lens look and makes the effect feel a bit more unique.</p>
 </aside>
 <div class="grid">
 <figure>
@@ -164,50 +150,56 @@
 </figure>
 </div>
 <h2 id="depth-masking">Depth masking</h2>
-<p>You can limit the effect to a distance from the camera. For example, only the background gets fringing and the foreground stays clean. Turn on <strong>Use Depth</strong>. It needs an extra depth pass each frame, which has a small cost.</p>
+<p>You can limit the effect to a distance range from the camera, so for example only the background gets fringing and the foreground stays clean. Turn on <strong>Use Depth</strong> in the Chroma Depth group. It needs an extra depth pass each frame, which costs a little.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Setting</th>
 <th>What it does</th>
+<th>Default</th>
 <th>Range</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Use Depth</td>
+<td>Turns depth masking on.</td>
+<td>Off</td>
+<td>—</td>
+</tr>
+<tr>
 <td>Start Depth</td>
-<td>Where the effect starts fading in, in meters. Everything closer is not affected.</td>
+<td>Where the effect starts fading in, in meters. Everything closer is untouched.</td>
+<td>8</td>
 <td>0 to 2000</td>
 </tr>
 <tr>
 <td>Depth Range</td>
-<td>How many meters past Start Depth it takes to reach full strength. Small is a sharp line, large is a long fade.</td>
+<td>How many meters past Start Depth it takes to reach full strength. Small values give a sharp line, large values a long fade.</td>
+<td>15</td>
 <td>1 to 2000</td>
 </tr>
 <tr>
 <td>Depth Max Distance</td>
-<td>The distance in meters where the effect fades out again. <code>0</code> means no cutoff.</td>
+<td>Distance in meters where the effect fades out again. <code>0</code> means no far limit.</td>
+<td>0</td>
 <td>0 to 15000</td>
-</tr>
-<tr>
-<td>Depth Blend Intensity</td>
-<td>Caps how strong the depth effect can get. <code>0</code> turns it off completely.</td>
-<td>0 to 1</td>
 </tr>
 </tbody>
 </table></div>
+<p>With the defaults, the fringe starts at 8 meters and is at full strength from 23 meters on.</p>
 <figure>
   <!-- Replace with: assets/images/chromatic-aberration/depth-background.png -->
   <img src="assets/placeholder.svg" alt="Chromatic aberration applied only to the background">
-  <figcaption>Chromatic aberration applied only to the background.</figcaption>
+  <figcaption>Chromatic aberration on the background only.</figcaption>
 </figure>
 <aside class="callout tip">
 <p class="callout-title">Tip</p>
-<p>The sky counts as very far away. Set <strong>Depth Max Distance</strong> if you want a clean sky, otherwise it can get strong fringing.</p>
+<p>The sky counts as infinitely far away, so with depth masking on it gets the full effect. Set Depth Max Distance if you want a clean sky.</p>
 </aside>
 <aside class="callout note">
 <p class="callout-title">Note</p>
-<p>Depth is checked at the pixel being drawn, so a little color from a near object can still leak into a background fringe right next to an edge.</p>
+<p>Depth is checked at the pixel being drawn, so a bit of color from a near object can still leak into a background fringe right next to its edge.</p>
 </aside>
 
       <nav class="pager" aria-label="Previous and next page">
