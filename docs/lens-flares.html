@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lens flares · HLSLens documentation</title>
+  <meta name="description" content="Procedural lens flares in HLSLens: ghosts, halo, streak, glare and Lens Flare Profiles.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <span class="wordmark"><b>HLSL</b>ens</span>
+      <span class="brand-sub">Documentation</span>
+    </a>
+    <a class="menu-link" href="#site-nav">Menu</a>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="site-nav" aria-label="Documentation">
+      <p class="nav-group">Getting started</p>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick start</a></li>
+      </ul>
+      <p class="nav-group">Effects</p>
+      <ul>
+        <li><a href="lens-flares.html" aria-current="page">Lens flares</a>
+          <ul class="on-page">
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#what-a-flare-is-made-of">What a flare is made of</a></li>
+            <li><a href="#ghosts">Ghosts</a></li>
+            <li><a href="#halo">Halo</a></li>
+            <li><a href="#streak">Streak</a></li>
+            <li><a href="#glare">Glare</a></li>
+            <li><a href="#lens-flare-profiles-and-presets">Lens Flare Profiles and presets</a></li>
+            <li><a href="#volume-settings">Volume settings</a></li>
+            <li><a href="#common-questions">Common questions</a></li>
+          </ul>
+        </li>
+        <li><a href="bloom.html">Bloom</a></li>
+        <li><a href="halation.html">Halation</a></li>
+        <li><a href="chromatic-aberration.html">Chromatic aberration</a></li>
+        <li><a href="film-grain.html">Film grain</a></li>
+        <li><a href="lens-distortion.html">Lens distortion</a></li>
+        <li><a href="vignette.html">Vignette and damage indicators</a></li>
+      </ul>
+      <p class="nav-group">Color</p>
+      <ul>
+        <li><a href="tonemapper.html">Tonemapper</a></li>
+        <li><a href="lut-blending.html">LUT blending</a></li>
+      </ul>
+      <p class="nav-group">Reference</p>
+      <ul>
+        <li><a href="console-variables.html">Console variables</a></li>
+        <li><a href="performance.html">Performance</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <p class="kicker">Effects</p>
+      <h1>Lens flares</h1>
+
+<p class="lead">A lens flare is what you get when a bright light hits a camera lens.</p>
+
+<p>Modern lenses are a composite of multiple differently shaped glasses that bend light rays toward the sensor. Flares were first seen as defects, and filmmakers used to avoid them. Today they are a look of their own and help an image feel more realistic.</p>
+<p>In HLSLens the flares are <strong>procedural</strong>. They are not images, sprites or Niagara effects, and you don't have to place anything in your level. HLSLens looks at the scene, finds the bright pixels and builds the flare out of them, just like the engine does, only with more advanced methods.</p>
+<div class="glance">
+<dl>
+<dt>Where to find it</dt>
+<dd>Post Process Volume → Bloom &amp; Lens Flares → Lens Flares, plus a <strong>Lens Flare Profile</strong> asset</dd>
+<dt>Layers</dt>
+<dd>Ghosts, Halo, Streak and Glare. Each one can be turned up, down or off.</dd>
+<dt>Cost</dt>
+<dd>Depends slightly on your scene and which Glare mode you pick.</dd>
+</dl>
+</div>
+<h2 id="how-it-works">How it works</h2>
+<p>Every frame, HLSLens finds the bright pixels in the image, uses them to draw the flare layers and adds the result to the picture <strong>before tonemapping</strong>.</p>
+<p>Since the flare comes from the image itself, anything bright can create it: the sun, car headlights, a neon sign, a lit window, a shiny highlight. If the light moves, the flare moves with it. If the light changes color, so does the flare.</p>
+<aside class="callout warning">
+<p class="callout-title">Warning</p>
+<p><strong>Only what is on screen can flare.</strong> A light that is off the edge of the screen or behind the camera makes no flare.</p>
+<p><strong>Exposure matters too.</strong> The same light can flare or not depending on how bright the image is, so you may need to adjust the thresholds.</p>
+</aside>
+<p>Flares are an artistic imitation of a lens, not an exact simulation of one specific real lens. You can shape the look to fit your project.</p>
+<figure>
+  <!-- Replace with: assets/images/lens-flares/scene.png -->
+  <img src="assets/placeholder.svg" alt="A night scene with HLSLens lens flares">
+  <figcaption>A scene with HLSLens lens flares. Nothing was placed by hand. The flares come from the bright signs and windows.</figcaption>
+</figure>
+<h2 id="what-a-flare-is-made-of">What a flare is made of</h2>
+<p>A flare is built from four layers. You can mix or disable each of them.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it looks like</th>
+<th>Set in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#ghosts">Ghosts</a></td>
+<td>Soft shapes like circles, hexagons or ovals, lined up across the screen. These are copies of the light bouncing around inside the lens.</td>
+<td>Lens Flare Profile</td>
+</tr>
+<tr>
+<td><a href="#halo">Halo</a></td>
+<td>A ring around the center of the screen, like the one a wide-angle lens makes.</td>
+<td>Lens Flare Profile</td>
+</tr>
+<tr>
+<td><a href="#streak">Streak</a></td>
+<td>A thin horizontal line of light through the light source. The classic look of anamorphic cinema lenses.</td>
+<td>Lens Flare Profile</td>
+</tr>
+<tr>
+<td><a href="#glare">Glare</a></td>
+<td>Star-shaped spikes, also called sunburst or starburst. A shape that appears on the light source itself.</td>
+<td>Post Process Volume</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ghosts">Ghosts</h2>
+<p>Ghosts are repeated shapes in a flare. They appear on an imaginary line that runs from the light through the center of the screen. When the light moves, the ghosts slide along that line.</p>
+<p>Each ghost has a <strong>Scale</strong> that decides where it sits on that line:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scale</th>
+<th><code>−1</code></th>
+<th><code>0</code></th>
+<th><code>0.5</code></th>
+<th><code>1</code></th>
+<th><code>1.5</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Position</strong></td>
+<td>Opposite side of the screen</td>
+<td>Screen center</td>
+<td>Halfway</td>
+<td>On the light</td>
+<td>Past the light</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every ghost has its own settings, so each one can have a different size and color. A Lens Flare Profile (a data asset) can hold up to <strong>12 ghosts</strong>. They can be round, oval, sharp-edged or hexagonal, depending on what kind of camera lens you want to replicate.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color</td>
+<td>The color of the ghost. Alpha is its brightness.</td>
+<td>White</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>Where the ghost sits on the line. <code>1</code> is on the light, <code>0</code> is the screen center, negative is the opposite side.</td>
+<td>0.8</td>
+<td>−4 to 4</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>How big the ghost is, as a fraction of the screen height. <code>0</code> gives a small copy of the whole screen.</td>
+<td>0.05</td>
+<td>0 to 0.5</td>
+</tr>
+<tr>
+<td>Softness</td>
+<td>How soft the outer edge is. Low is crisp, high is blurry.</td>
+<td>0.35</td>
+<td>0 to 1</td>
+</tr>
+<tr>
+<td>Rim Strength</td>
+<td>Brightens the edge of the ghost. <code>0</code> gives a flat disc.</td>
+<td>1.0</td>
+<td>0 to 4</td>
+</tr>
+<tr>
+<td>Rim Color</td>
+<td>The color of that bright edge. Only visible if Rim Strength is above 0.</td>
+<td>White</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Blade Count</td>
+<td>Gives the ghost corners, like a camera aperture. <code>0</code> is round. More corners look closer to a circle.</td>
+<td>0</td>
+<td>0 to 16</td>
+</tr>
+<tr>
+<td>Aspect</td>
+<td>Stretches the ghost. <code>1</code> is a circle, higher is wider, lower is taller.</td>
+<td>1.0</td>
+<td>0.25 to 6</td>
+</tr>
+<tr>
+<td>Crescent Offset</td>
+<td>Cuts a second disc out of the ghost, leaving a crescent. Negative flips the side. <code>0</code> is off.</td>
+<td>0</td>
+<td>−1.5 to 1.5</td>
+</tr>
+<tr>
+<td>Align To Axis</td>
+<td>Turns the shape to point along the line to the screen center. Only shown for ghosts with blades or a crescent.</td>
+<td>Off</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>Advanced ghost settings (hidden by default)</summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blade Rotation</td>
+<td>Turns the corners of the shape, in degrees.</td>
+<td>0</td>
+<td>0 to 360</td>
+</tr>
+<tr>
+<td>Blade Roundness</td>
+<td>Rounds off the corners. <code>0</code> is sharp.</td>
+<td>0</td>
+<td>0 to 1</td>
+</tr>
+<tr>
+<td>Source Radius Min</td>
+<td>The ghost fades out when its light is closer to the screen center than this. <code>0</code> is the center, <code>1</code> is the corner.</td>
+<td>0</td>
+<td>0 to 2</td>
+</tr>
+<tr>
+<td>Source Radius Max</td>
+<td>The ghost fades out when its light is farther from the center than this. <code>2</code> is off.</td>
+<td>2</td>
+<td>0 to 2</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<aside class="callout tip">
+<p class="callout-title">Tip</p>
+<p><strong>Source Radius Min</strong> and <strong>Max</strong> let you make ghosts that only show up when the light is near the edge of the screen, or only when it is near the center. It is a nice way to make a flare feel more alive as the camera moves.</p>
+</aside>
+<h2 id="halo">Halo</h2>
+<p>The halo is a ring around the center of the screen. It is drawn from the same bright pixels as the ghosts. You can make it big or small, soft or sharp, and give it corners like a camera aperture.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Halo Intensity</td>
+<td>How bright the ring is.</td>
+</tr>
+<tr>
+<td>Halo Width</td>
+<td>How big the ring is.</td>
+</tr>
+<tr>
+<td>Halo Mask</td>
+<td>Fades the ring out near the center of the screen.</td>
+</tr>
+<tr>
+<td>Halo Compression</td>
+<td>Bends the ring, like a fisheye lens would.</td>
+</tr>
+<tr>
+<td>Halo Aspect Ratio</td>
+<td>Stretches the ring wider or taller.</td>
+</tr>
+<tr>
+<td>Halo Tint</td>
+<td>Colors the ring.</td>
+</tr>
+<tr>
+<td>Halo Softness</td>
+<td>How soft the ring is. Low gives a thin, crisp line, high gives a milky glow.</td>
+</tr>
+<tr>
+<td>Halo Edge Sharpness</td>
+<td>How quickly the ring fades at its edges.</td>
+</tr>
+<tr>
+<td>Halo Ring Smoothness</td>
+<td>Smooths out the ring so it looks less like a hard line.</td>
+</tr>
+<tr>
+<td>Halo Chroma Shift</td>
+<td>Splits the colors slightly at the edge, like a real lens does.</td>
+</tr>
+<tr>
+<td>Halo Blade Count and Strength</td>
+<td>Gives the ring corners and spokes, like a camera aperture.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="streak">Streak</h2>
+<p>The streak is a thin horizontal line of light running through a bright light, the signature look of anamorphic lenses. It is made of a bright core line, a wider glow around it and some faint extra lines. Each part has its own color, so the streak can shift from a white center to a blue or orange tail.</p>
+<p>Not every look uses it. <strong>Canon FD</strong>, <strong>Modern Hex</strong> and <strong>Vintage Veil</strong> have no streak at all, while <strong>Kowa 2x</strong> and <strong>Anamorphic Amber</strong> are built around it. A streak with an Intensity of <code>0</code> is skipped completely, so an unused streak costs nothing.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Streak Intensity</td>
+<td>How bright the streak is.</td>
+</tr>
+<tr>
+<td>Streak Threshold</td>
+<td>How bright a light has to be to get a streak. Raise it if your whole frame turns into a colored wash. The presets use <code>4</code>.</td>
+</tr>
+<tr>
+<td>Streak Length</td>
+<td>How long the streak is.</td>
+</tr>
+<tr>
+<td>Streak Thickness</td>
+<td>How thick the line is.</td>
+</tr>
+<tr>
+<td>Streak Tint</td>
+<td>The color of the streak's tail.</td>
+</tr>
+<tr>
+<td>Streak Core Tint</td>
+<td>The color of the bright line in the middle.</td>
+</tr>
+<tr>
+<td>Streak Band Tint, Intensity and Width</td>
+<td>The color, brightness and size of the wider glow around the core line.</td>
+</tr>
+<tr>
+<td>Streak Secondary Intensity</td>
+<td>How visible the faint extra lines are.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="glare">Glare</h2>
+<p>Glare is a shape that appears on the light source itself and makes it feel luminous. It is set on the <strong>Post Process Volume</strong>, not in the profile. There are two styles:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Three Streak</th>
+<th>Directional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Look</strong></td>
+<td>A tapered star made of three streaks: one upright and two diagonal. The streaks tilt outward toward the screen edges and get shorter there.</td>
+<td>The bright parts of the image are smeared in several directions. Softer, and it follows the shape of the bright area, so a big bright object makes a wide, soft smear.</td>
+</tr>
+<tr>
+<td><strong>Feel</strong></td>
+<td>More photographic, less artificial.</td>
+<td>More artificial, but with more room for customization.</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Higher</td>
+<td>Much cheaper</td>
+</tr>
+</tbody>
+</table></div>
+<div class="grid">
+<figure>
+  <!-- Replace with: assets/images/lens-flares/glare-three-streak.png -->
+  <img src="assets/placeholder.svg" alt="Three Streak glare">
+  <figcaption>Three Streak glare</figcaption>
+</figure>
+<figure>
+  <!-- Replace with: assets/images/lens-flares/glare-directional.png -->
+  <img src="assets/placeholder.svg" alt="Directional Blur glare">
+  <figcaption>Directional Blur glare</figcaption>
+</figure>
+</div>
+<h3 id="shared-settings">Shared settings</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glare Mode</td>
+<td>Three Streak or Directional.</td>
+<td>Three Streak</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intensity</td>
+<td>How bright the glare is. This is the main brightness control and it doesn't change the length.</td>
+<td>0.3</td>
+<td>0 to 10</td>
+</tr>
+<tr>
+<td>Tint</td>
+<td>Colors the glare. Alpha <code>0</code> hides it.</td>
+<td>White</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="three-streak-settings">Three Streak settings</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scale</td>
+<td>How long each of the three streaks is (X is the upright one, Y and Z are the diagonals). <code>0</code> removes a streak. For example <code>(1, 0, 0)</code> leaves only the upright one.</td>
+<td>1, 1, 1</td>
+<td>0 to 10</td>
+</tr>
+<tr>
+<td>Max Size</td>
+<td>The longest any streak is allowed to get, no matter how bright the light is. This stops the sun from making a huge glare.</td>
+<td>0.1</td>
+<td>0.01 to 1</td>
+</tr>
+<tr>
+<td>Divider</td>
+<td>How bright a light has to be to get a long streak. Higher means only the brightest lights get long ones. Lower means even weak lights get them.</td>
+<td>5</td>
+<td>0 to 200</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="directional-settings">Directional settings</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Directions</td>
+<td>The number of streak arms. <code>2</code> gives a cross (+), <code>3</code> a 6-point star and <code>4</code> an 8-point star.</td>
+<td>3</td>
+<td>1 to 4</td>
+</tr>
+<tr>
+<td>Rotation</td>
+<td>Turns the whole star, in degrees.</td>
+<td>0</td>
+<td>0 to 360</td>
+</tr>
+<tr>
+<td>Streak Length (Passes)</td>
+<td>How long the streaks are. Each pass makes them 4 times longer.</td>
+<td>3</td>
+<td>2 to 4</td>
+</tr>
+<tr>
+<td>Streak Falloff</td>
+<td>How quickly the streak fades from the light to the tip.</td>
+<td>0.87</td>
+<td>0.80 to 0.99</td>
+</tr>
+<tr>
+<td>Vignette Intensity</td>
+<td>How strongly the screen edges suppress the glare. This can hide glare popping in and out at the edges.</td>
+<td>0.25</td>
+<td>0 to 1</td>
+</tr>
+<tr>
+<td>Vignette Radius</td>
+<td>Where the edge suppression starts.</td>
+<td>0.45</td>
+<td>0.1 to 0.5</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="spectral-dispersion">Spectral dispersion</h3>
+<p>Spectral dispersion colors the streaks based on how far each pixel is from the light. It imitates the rainbow-like color split a real lens creates.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dispersion Intensity</td>
+<td>How strong the color split is. <code>0</code> is off.</td>
+<td>0.7</td>
+<td>0 to 1</td>
+</tr>
+<tr>
+<td>Spectral Gradient</td>
+<td>An optional 1D gradient texture. The left edge is the color at the light, the right edge is the color at the tip.</td>
+<td>None</td>
+<td>Texture</td>
+</tr>
+<tr>
+<td>Dispersion Bias</td>
+<td>Moves the colors along the streak. Positive pushes them toward the tips and keeps more of the streak white.</td>
+<td>0.2</td>
+<td>−1 to 1</td>
+</tr>
+<tr>
+<td>Dispersion Contrast</td>
+<td>Higher gives a sharper switch between the colors. Lower blends them smoothly.</td>
+<td>2.0</td>
+<td>0.5 to 6</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout performance">
+<p class="callout-title">Performance</p>
+<p><strong>Directional</strong> is much cheaper than Three Streak, and it has more settings to play with. If performance is important, use it. With some tweaking it can look quite close to the Three Streak glare.</p>
+</aside>
+<h2 id="lens-flare-profiles-and-presets">Lens Flare Profiles and presets</h2>
+<p>Ghosts, Halo and Streak are saved in a <strong>Lens Flare Profile</strong>, a <code>UDataAsset</code> you create in the Content Browser. One profile is one complete lens: its ghosts, its halo and its streak. Glare and bloom are set on the volume.</p>
+<p>The Post Process Volume references a profile and has three intensity sliders (Ghost, Halo and Streak) to adjust each layer.</p>
+<p>This means a flare look is just data that you can save and reuse across levels. Five presets come with the plugin. Open a profile and use the preset buttons to reset it to one of them, then change any settings you want.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canon FD</td>
+<td>Many soft, colored ghosts. Small bright spots near the light, bigger see-through ones further out, and a halo. No streak.</td>
+</tr>
+<tr>
+<td>Kowa 2x</td>
+<td>A blue anamorphic streak, wide blue oval ghosts and a wide blue halo.</td>
+</tr>
+<tr>
+<td>Anamorphic Amber</td>
+<td>A warm orange streak with amber and teal ovals.</td>
+</tr>
+<tr>
+<td>Modern Hex</td>
+<td>Crisp, hexagon-shaped ghosts in green, magenta and blue, and a thin, faceted ring. No streak.</td>
+</tr>
+<tr>
+<td>Vintage Veil</td>
+<td>Milky, warm and low in contrast. A big soft halo and a few faint ghosts.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="grid">
+<figure>
+  <!-- Replace with: assets/images/lens-flares/preset-canon-fd.png -->
+  <img src="assets/placeholder.svg" alt="Canon FD preset">
+  <figcaption>Canon FD</figcaption>
+</figure>
+<figure>
+  <!-- Replace with: assets/images/lens-flares/preset-kowa-2x.png -->
+  <img src="assets/placeholder.svg" alt="Kowa 2x preset">
+  <figcaption>Kowa 2x</figcaption>
+</figure>
+<figure>
+  <!-- Replace with: assets/images/lens-flares/preset-anamorphic-amber.png -->
+  <img src="assets/placeholder.svg" alt="Anamorphic Amber preset">
+  <figcaption>Anamorphic Amber</figcaption>
+</figure>
+<figure>
+  <!-- Replace with: assets/images/lens-flares/preset-modern-hex.png -->
+  <img src="assets/placeholder.svg" alt="Modern Hex preset">
+  <figcaption>Modern Hex</figcaption>
+</figure>
+<figure>
+  <!-- Replace with: assets/images/lens-flares/preset-vintage-veil.png -->
+  <img src="assets/placeholder.svg" alt="Vintage Veil preset">
+  <figcaption>Vintage Veil</figcaption>
+</figure>
+</div>
+<h3 id="blending-between-profiles">Blending between profiles</h3>
+<p>When post-process volumes overlap, HLSLens blends their profiles using the volume weights. Colors and numbers are blended smoothly. Values that can't blend, like the number of blades on a ghost, switch over once the blend passes halfway. Ghosts are blended slot by slot, so a ghost that only exists in one profile fades in or out.</p>
+<p>For example, you can use this to move smoothly from a sunny outdoor area with a warm vintage lens into a dark corridor with a cold anamorphic one.</p>
+<h2 id="volume-settings">Volume settings</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flares Master Intensity</td>
+<td>Brightness of the whole flare effect.</td>
+<td>1.0</td>
+<td>0 to 10</td>
+</tr>
+<tr>
+<td>Tint</td>
+<td>Colors the whole flare.</td>
+<td>White</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Master Gradient</td>
+<td>A gradient texture that masks or colors the flare based on its distance from the center of the screen.</td>
+<td>Default</td>
+<td>Texture</td>
+</tr>
+<tr>
+<td>Ghost Intensity</td>
+<td>Multiplies the ghost intensity of the profile.</td>
+<td>1.0</td>
+<td>0 to 4</td>
+</tr>
+<tr>
+<td>Halo Intensity</td>
+<td>Multiplies the halo intensity of the profile.</td>
+<td>1.0</td>
+<td>0 to 4</td>
+</tr>
+<tr>
+<td>Streak Intensity</td>
+<td>Multiplies the streak intensity of the profile.</td>
+<td>1.0</td>
+<td>0 to 4</td>
+</tr>
+<tr>
+<td>Lens Flare Threshold Level</td>
+<td>How bright a pixel must be to make a flare. High values mean only the brightest lights flare.</td>
+<td>1.0</td>
+<td>0 and up</td>
+</tr>
+<tr>
+<td>Lens Flare Threshold Knee</td>
+<td>How soft the cut-off is. At <code>0</code> flares switch on sharply.</td>
+<td>0.5</td>
+<td>0 and up</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout tip">
+<p class="callout-title">Tip</p>
+<p>Want a different color mood? Change the <strong>Tint</strong>, or make your own gradient and use it instead of the default <strong>Master Gradient</strong>.</p>
+</aside>
+<h2 id="common-questions">Common questions</h2>
+<details>
+<summary>Do I need to add flares or do any setup for each of my lights?</summary>
+<p>No. Flares are procedural. The shader adds them automatically where they need to be.</p>
+</details>
+<details>
+<summary>Are the flares just images?</summary>
+<p>No. Every ghost, ring and streak is drawn by the shader in HLSL from your scene.</p>
+</details>
+<details>
+<summary>Why is there no flare?</summary>
+<ul>
+<li>Make sure the <strong>Lens Flare Threshold Level</strong> isn't too high.</li>
+<li>Check that the <strong>Ghost</strong>, <strong>Halo</strong> and <strong>Streak Intensity</strong> sliders are above 0.</li>
+<li>Exposure changes how bright things are, so you may need to increase it.</li>
+<li>Make sure the Advanced Post Process Volume is set to <strong>Unbound</strong>, or scaled so that your camera is inside it.</li>
+</ul>
+</details>
+<details>
+<summary>My whole screen is covered in color.</summary>
+<p>Raise the <strong>Streak Threshold</strong> or the <strong>Lens Flare Threshold Level</strong>, or lower the intensities.</p>
+</details>
+<details>
+<summary>How is this different from the engine's lens flare?</summary>
+<p>The engine's lens flare gives you a fixed set of ghosts. HLSLens lets you design every ghost, and it adds the halo, streak and glare layers.</p>
+</details>
+
+      <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="quick-start.html"><span>Previous</span>Quick start</a>
+      <a class="next" href="bloom.html"><span>Next</span>Bloom</a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

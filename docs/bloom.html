@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom · HLSLens documentation</title>
+  <meta name="description" content="The HLSLens bloom: threshold, falloff, quality modes and every setting.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <span class="wordmark"><b>HLSL</b>ens</span>
+      <span class="brand-sub">Documentation</span>
+    </a>
+    <a class="menu-link" href="#site-nav">Menu</a>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="site-nav" aria-label="Documentation">
+      <p class="nav-group">Getting started</p>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick start</a></li>
+      </ul>
+      <p class="nav-group">Effects</p>
+      <ul>
+        <li><a href="lens-flares.html">Lens flares</a></li>
+        <li><a href="bloom.html" aria-current="page">Bloom</a>
+          <ul class="on-page">
+            <li><a href="#how-bloom-works">How bloom works</a></li>
+            <li><a href="#standard-and-cinematic-quality">Standard and Cinematic quality</a></li>
+            <li><a href="#threshold-choosing-what-blooms">Threshold: choosing what blooms</a></li>
+            <li><a href="#shaping-the-glow">Shaping the glow</a></li>
+            <li><a href="#cinematic-only-settings">Cinematic-only settings</a></li>
+            <li><a href="#strength-color-and-reach">Strength, color and reach</a></li>
+            <li><a href="#looks-you-can-create">Looks you can create</a></li>
+            <li><a href="#compared-with-the-engines-bloom">Compared with the engine&#x27;s bloom</a></li>
+            <li><a href="#common-questions">Common questions</a></li>
+          </ul>
+        </li>
+        <li><a href="halation.html">Halation</a></li>
+        <li><a href="chromatic-aberration.html">Chromatic aberration</a></li>
+        <li><a href="film-grain.html">Film grain</a></li>
+        <li><a href="lens-distortion.html">Lens distortion</a></li>
+        <li><a href="vignette.html">Vignette and damage indicators</a></li>
+      </ul>
+      <p class="nav-group">Color</p>
+      <ul>
+        <li><a href="tonemapper.html">Tonemapper</a></li>
+        <li><a href="lut-blending.html">LUT blending</a></li>
+      </ul>
+      <p class="nav-group">Reference</p>
+      <ul>
+        <li><a href="console-variables.html">Console variables</a></li>
+        <li><a href="performance.html">Performance</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <p class="kicker">Effects</p>
+      <h1>Bloom</h1>
+
+<p class="lead">Bloom is the soft glow around bright objects.</p>
+
+<p>In real life, camera lenses and our eyes scatter a bit of light from anything bright, so a street lamp doesn't have a sharp edge, it glows. Bloom recreates that, and it is a big part of why a scene feels bright instead of flat.</p>
+<p>HLSLens replaces Unreal's built-in bloom. It works on the final image, so you don't set anything up on your lights. Anything bright can glow: lights, emissive materials, the sky or something shiny.</p>
+<div class="glance">
+<dl>
+<dt>Where to find it</dt>
+<dd>Post Process Volume → Bloom &amp; Lens Flares → Bloom</dd>
+<dt>Cost</dt>
+<dd>Standard is cheap. Cinematic does twice the work. A higher Blur Pass Amount costs more too.</dd>
+</dl>
+</div>
+<h2 id="how-bloom-works">How bloom works</h2>
+<p>The bloom is built in four steps. You don't have to touch any of them, but knowing how it works makes the settings easier to understand.</p>
+<div class="steps">
+<div>
+<p><span class="n"><b>01</b>Isolate</span>
+Pick out the bright parts of the image. This step is optional.</p>
+</div>
+<div>
+<p><span class="n"><b>02</b>Shrink</span>
+Make smaller, blurrier copies of the image. Each one is about twice as blurry as the last.</p>
+</div>
+<div>
+<p><span class="n"><b>03</b>Weight</span>
+Decide how much each copy counts. The Falloff setting controls this.</p>
+</div>
+<div>
+<p><span class="n"><b>04</b>Merge</span>
+Stack the copies back together into one smooth glow.</p>
+</div>
+</div>
+<aside class="callout note">
+<p class="callout-title">Note</p>
+<p>A bright light keeps all of its energy through these steps, so even a small lamp gets a big, soft halo without cranking up Intensity.</p>
+<p>The engine's default bloom uses a fixed number of blur steps, and in some scenes you can see rings in the glow where those steps meet. HLSLens blends everything into one smooth curve, so the glow fades without these rings and lines.</p>
+</aside>
+<h2 id="standard-and-cinematic-quality">Standard and Cinematic quality</h2>
+<p>There are two quality modes. The look stays about the same in both. Cinematic is smoother and unlocks three extra settings.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Standard</th>
+<th>Cinematic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blur steps</strong></td>
+<td>Normal amount</td>
+<td>Twice as many, so it's smoother</td>
+</tr>
+<tr>
+<td><strong>Smoothness</strong></td>
+<td>Smooth</td>
+<td>Smoother, with no faint steps in the glow</td>
+</tr>
+<tr>
+<td><strong>Extra settings</strong></td>
+<td>None</td>
+<td>Haze Ignores Threshold, Halo Brightness Boost, Spectral Spread</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Low</td>
+<td>About twice the work of Standard</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout performance">
+<p class="callout-title">Performance</p>
+<p>Start with <strong>Standard</strong>. Switch to <strong>Cinematic</strong> only if you can see a meaningful difference in your scene. The difference between the two isn't massive.</p>
+</aside>
+<h2 id="threshold-choosing-what-blooms">Threshold: choosing what blooms</h2>
+<p>The threshold decides how bright a pixel has to be before it blooms. Anything darker than the <strong>Threshold Level</strong> is ignored. The <strong>Knee</strong> softens the cut-off.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threshold Mode</td>
+<td>Chooses which effects use a threshold. <strong>Shared</strong> is the one to pick when Bloom and Lens Flares are both on: both use the same values, and it runs faster than two separate thresholds.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Threshold Level</td>
+<td>How bright a pixel has to be before it blooms. Lower values make more of the image glow. Comes in a Shared, a Bloom and a Lens Flares version.</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Threshold Knee</td>
+<td>How soft the cut-off is. Also comes in a Shared, a Bloom and a Lens Flares version.</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout tip">
+<p class="callout-title">Tip</p>
+<p>For a fully realistic look, turn the threshold off. In the real world every bright surface blooms a little, with no hard cut-off. Using a threshold is still a great way to keep the scene from blooming too much and getting a dreamy look.</p>
+</aside>
+<h2 id="shaping-the-glow">Shaping the glow</h2>
+<p>The shape of the glow comes from <strong>Falloff</strong> and three intensity sliders. Take a street lamp as an example:</p>
+<ul>
+<li>The <strong>core</strong> is the sharp, bright part right around the bulb.</li>
+<li>The <strong>body</strong> is the medium glow, where most of the bloom is.</li>
+<li>The <strong>haze</strong> is the wide, faint glow further around it.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Falloff</td>
+<td>How fast the glow fades away from a light. Lower values give more wide haze, higher values keep the glow tight. It moves light between tight and wide glow without changing the overall brightness.</td>
+<td>2.4</td>
+<td>1.5 to 4.0</td>
+</tr>
+<tr>
+<td>Core Intensity</td>
+<td>Brightness of the sharp part right around a light.</td>
+<td>1.0</td>
+<td>0 to 4</td>
+</tr>
+<tr>
+<td>Body Intensity</td>
+<td>Brightness of the medium glow. This is where most of the visible bloom is.</td>
+<td>1.0</td>
+<td>0 to 4</td>
+</tr>
+<tr>
+<td>Haze Intensity</td>
+<td>Brightness of the widest, faintest glow.</td>
+<td>1.0</td>
+<td>0 to 4</td>
+</tr>
+<tr>
+<td>Haze Size</td>
+<td>How far the haze reaches. <code>0</code> is only the tight glow, <code>1</code> is the full reach.</td>
+<td>1.0</td>
+<td>0 to 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use these Falloff values as a starting point:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Falloff</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>About 2.0</td>
+<td>Hazy, dreamy, foggy lights.</td>
+</tr>
+<tr>
+<td>2.4 to 2.8</td>
+<td>Default.</td>
+</tr>
+<tr>
+<td>Above 3.5</td>
+<td>A tight glow. The haze almost disappears.</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout tip">
+<p class="callout-title">Tip</p>
+<p>Falloff and the three intensities are independent of the overall <strong>Intensity</strong>. You can change the character of the glow, for example less haze and a stronger core, without rebalancing its brightness afterwards.</p>
+</aside>
+<h2 id="cinematic-only-settings">Cinematic-only settings</h2>
+<p>These settings only work when <strong>Bloom Quality</strong> is set to <strong>Cinematic</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haze Ignores Threshold</td>
+<td>Normally the haze only comes from pixels above the threshold. Turn this up and the widest haze is made from the whole image instead, like the soft veil of light on a real lens. It also stops the glow from suddenly popping when something crosses the threshold. Does nothing if the threshold is off, and costs a bit more.</td>
+<td>0</td>
+<td>0 to 1</td>
+</tr>
+<tr>
+<td>Halo Brightness Boost</td>
+<td>Gives much brighter areas a bigger halo, so the sun gets a bigger halo than a small lamp. An artistic effect, not a realistic one. <code>0</code> is off.</td>
+<td>0</td>
+<td>0 to 4</td>
+</tr>
+<tr>
+<td>Spectral Spread</td>
+<td>Makes the red part of the glow reach a bit further than the blue part, like on a real lens. You get a subtle warm edge on the outer glow without changing the overall color of your scene. <code>0</code> is off.</td>
+<td>0.25</td>
+<td>0 to 1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="strength-color-and-reach">Strength, color and reach</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intensity</td>
+<td>How strong the bloom is overall.</td>
+<td>0.4</td>
+<td>0 to 10</td>
+</tr>
+<tr>
+<td>Tint</td>
+<td>Colors the bloom. Darker values make it weaker, and black hides it.</td>
+<td>White</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Blur Pass Amount</td>
+<td>How far the bloom can spread across the screen. Higher means a wider glow and a higher GPU cost. Lower keeps the glow close to the light.</td>
+<td>—</td>
+<td>1 to 10</td>
+</tr>
+<tr>
+<td>Dirt Mask</td>
+<td>A texture that looks like dust and smudges on a camera lens. It shows up where the bloom is bright.</td>
+<td>None</td>
+<td>Texture</td>
+</tr>
+<tr>
+<td>Dirt Mask Tint</td>
+<td>Colors the dirt.</td>
+<td>White</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Dirt Mask Intensity</td>
+<td>How visible the dirt is. <code>0</code> hides it.</td>
+<td>1.0</td>
+<td>0 to 10</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="looks-you-can-create">Looks you can create</h2>
+<p>A few ideas to try. Tune the settings to fit your scene, but these give you a direction.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Look</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soft, filmic night scene</td>
+<td>Lower Falloff (around 2.0 to 2.4) and plenty of Haze Intensity. Big, soft halos around street lights.</td>
+</tr>
+<tr>
+<td>Car headlights</td>
+<td>Higher Falloff and Core Intensity. Tight, bright cores.</td>
+</tr>
+<tr>
+<td>Overexposed sunlight</td>
+<td>Cinematic quality with Halo Brightness Boost raised, so very bright areas get a big glow.</td>
+</tr>
+<tr>
+<td>Dreamy or horror</td>
+<td>Falloff near 2.0, lots of Haze Intensity and full Haze Size. In Cinematic, try Haze Ignores Threshold too.</td>
+</tr>
+<tr>
+<td>Clean and natural</td>
+<td>Leave everything at the defaults and adjust Intensity.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="compared-with-the-engines-bloom">Compared with the engine's bloom</h2>
+<p>These images show the same bright light with the engine bloom and the HLSLens bloom. Zoom in to see the difference. Both blooms are customizable, so the exact look depends on the settings.</p>
+<p>The engine bloom uses its default settings with only <strong>Bloom Intensity</strong> and <strong>Bloom Gaussian Intensity</strong> increased. For HLSLens, only <strong>Bloom Intensity</strong> was increased.</p>
+<figure>
+  <!-- Replace with: assets/images/bloom/comparison-linear.png -->
+  <img src="assets/placeholder.svg" alt="Engine bloom compared with HLSLens bloom">
+  <figcaption><strong>Figure 1.</strong> One bright light with the engine bloom (top) and the HLSLens bloom (bottom). The middle shows brightness across the light. On the right both are overlaid: red is the engine, green is HLSLens, yellow is where they match.</figcaption>
+</figure>
+<figure>
+  <!-- Replace with: assets/images/bloom/comparison-log.png -->
+  <img src="assets/placeholder.svg" alt="Bloom comparison on a log scale">
+  <figcaption><strong>Figure 2.</strong> The same comparison on a log scale, which makes the faint edge of the glow easier to see. Flat steps in the curve are what show up as rings in the glow.</figcaption>
+</figure>
+<h2 id="common-questions">Common questions</h2>
+<details>
+<summary>Do I need to add anything to my lights?</summary>
+<p>No. You don't need to add any textures. Anything bright enough will glow.</p>
+</details>
+<details>
+<summary>Why is nothing glowing?</summary>
+<ul>
+<li>Check that <strong>Intensity</strong> is above 0 and <strong>Tint</strong> isn't black.</li>
+<li>Check the threshold. If <strong>Threshold Level</strong> is too high, the bloom won't be visible.</li>
+<li>Make sure your exposure is high enough.</li>
+</ul>
+</details>
+<details>
+<summary>The screen is washed out in white.</summary>
+<p>Lower <strong>Intensity</strong>, raise the <strong>Threshold Level</strong>, make the bloom <strong>Tint</strong> darker, or raise <strong>Falloff</strong> to keep the glow tighter.</p>
+</details>
+<details>
+<summary>Does Falloff make the scene brighter or darker?</summary>
+<p>Not really. Use <strong>Intensity</strong> for brightness.</p>
+</details>
+<details>
+<summary>How is bloom different from lens flares and halation?</summary>
+<p>Bloom is the soft glow around bright areas. <a href="lens-flares.html">Lens flares</a> are the shapes a camera lens adds. <a href="halation.html">Halation</a> is a separate effect that imitates film. They work well together.</p>
+</details>
+
+      <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="lens-flares.html"><span>Previous</span>Lens flares</a>
+      <a class="next" href="halation.html"><span>Next</span>Halation</a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

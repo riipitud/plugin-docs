@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Console variables · HLSLens documentation</title>
+  <meta name="description" content="HLSLens console variables and debug overlays.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <span class="wordmark"><b>HLSL</b>ens</span>
+      <span class="brand-sub">Documentation</span>
+    </a>
+    <a class="menu-link" href="#site-nav">Menu</a>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="site-nav" aria-label="Documentation">
+      <p class="nav-group">Getting started</p>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick start</a></li>
+      </ul>
+      <p class="nav-group">Effects</p>
+      <ul>
+        <li><a href="lens-flares.html">Lens flares</a></li>
+        <li><a href="bloom.html">Bloom</a></li>
+        <li><a href="halation.html">Halation</a></li>
+        <li><a href="chromatic-aberration.html">Chromatic aberration</a></li>
+        <li><a href="film-grain.html">Film grain</a></li>
+        <li><a href="lens-distortion.html">Lens distortion</a></li>
+        <li><a href="vignette.html">Vignette and damage indicators</a></li>
+      </ul>
+      <p class="nav-group">Color</p>
+      <ul>
+        <li><a href="tonemapper.html">Tonemapper</a></li>
+        <li><a href="lut-blending.html">LUT blending</a></li>
+      </ul>
+      <p class="nav-group">Reference</p>
+      <ul>
+        <li><a href="console-variables.html" aria-current="page">Console variables</a>
+          <ul class="on-page">
+            <li><a href="#time-of-day-debug">Time-of-Day debug</a></li>
+            <li><a href="#tonemapper-debug">Tonemapper debug</a></li>
+          </ul>
+        </li>
+        <li><a href="performance.html">Performance</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <p class="kicker">Reference</p>
+      <h1>Console variables</h1>
+
+<p>Settings that don't belong on the Advanced Post Process Volume are exposed as console variables. Every console variable has a description in the editor, so only the most important ones are listed here.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Console variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r.HLSLens.Enable</code></td>
+<td><code>0</code> = off, <code>1</code> = on. Safely disables or re-enables the plugin without restarting the editor. Your Advanced Post Process Volumes stay in the level and no references break. If you disable the plugin, also hide or disable your volumes.</td>
+</tr>
+<tr>
+<td><code>r.HLSLens.Bloom.TemporalStabilize</code></td>
+<td>Fixes lens flares jittering slightly during movement. It keeps the flares sharp and isn't aggressive, but you can disable it if it causes issues.</td>
+</tr>
+<tr>
+<td><code>r.HLSLens.EnableDebugging</code></td>
+<td>Off by default. Turns on logging, mainly for tracking down bugs. Make sure it is off in packaged builds.</td>
+</tr>
+<tr>
+<td><code>r.HLSLens.TimeOfDay.Debug</code></td>
+<td><code>0</code> = off, <code>1</code> = on. Shows the Time-of-Day LUT blending window: how much the day and night LUTs are used right now, the current time of day and when each transition happens.</td>
+</tr>
+<tr>
+<td><code>r.HLSLens.Tonemapper.Debug</code></td>
+<td><code>0</code> = off, <code>1</code> = on. Shows the Perceptual tonemapper curve.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="time-of-day-debug">Time-of-Day debug</h2>
+<figure>
+  <!-- Replace with: assets/images/console/time-of-day-debug.png -->
+  <img src="assets/placeholder.svg" alt="The Time-of-Day debug window">
+  <figcaption>The window shown by <code>r.HLSLens.TimeOfDay.Debug 1</code>. See <a href="lut-blending.html#time-of-day-blending">Time-of-Day blending</a>.</figcaption>
+</figure>
+<h2 id="tonemapper-debug">Tonemapper debug</h2>
+<p>The tonemapper debugger also tells you when the curve is broken. A broken curve often gives distorted results, so it's worth fixing, and the debugger tells you which values to raise or lower to fix it.</p>
+<figure>
+  <!-- Replace with: assets/images/console/tonemapper-debug-broken.png -->
+  <img src="assets/placeholder.svg" alt="The tonemapper debugger showing a broken curve">
+  <figcaption>An example of a broken curve in the tonemapper debugger.</figcaption>
+</figure>
+
+      <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="lut-blending.html"><span>Previous</span>LUT blending</a>
+      <a class="next" href="performance.html"><span>Next</span>Performance</a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

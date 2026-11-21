@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick start · HLSLens documentation</title>
+  <meta name="description" content="Add the Advanced Post Process Volume, enable effects and toggle HLSLens at runtime.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <span class="wordmark"><b>HLSL</b>ens</span>
+      <span class="brand-sub">Documentation</span>
+    </a>
+    <a class="menu-link" href="#site-nav">Menu</a>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="site-nav" aria-label="Documentation">
+      <p class="nav-group">Getting started</p>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html" aria-current="page">Quick start</a>
+          <ul class="on-page">
+            <li><a href="#1-add-the-volume">1. Add the volume</a></li>
+            <li><a href="#2-enable-the-effects-you-want">2. Enable the effects you want</a></li>
+            <li><a href="#3-turn-hlslens-on-or-off-at-runtime">3. Turn HLSLens on or off at runtime</a></li>
+          </ul>
+        </li>
+      </ul>
+      <p class="nav-group">Effects</p>
+      <ul>
+        <li><a href="lens-flares.html">Lens flares</a></li>
+        <li><a href="bloom.html">Bloom</a></li>
+        <li><a href="halation.html">Halation</a></li>
+        <li><a href="chromatic-aberration.html">Chromatic aberration</a></li>
+        <li><a href="film-grain.html">Film grain</a></li>
+        <li><a href="lens-distortion.html">Lens distortion</a></li>
+        <li><a href="vignette.html">Vignette and damage indicators</a></li>
+      </ul>
+      <p class="nav-group">Color</p>
+      <ul>
+        <li><a href="tonemapper.html">Tonemapper</a></li>
+        <li><a href="lut-blending.html">LUT blending</a></li>
+      </ul>
+      <p class="nav-group">Reference</p>
+      <ul>
+        <li><a href="console-variables.html">Console variables</a></li>
+        <li><a href="performance.html">Performance</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <p class="kicker">Getting started</p>
+      <h1>Quick start</h1>
+
+<p>Three steps take you from a fresh install to a working setup.</p>
+<h2 id="1-add-the-volume">1. Add the volume</h2>
+<p>HLSLens adds a new volume called <strong>Advanced Post Process Volume</strong>. Search for it by name in the <strong>Place Actors</strong> panel, or find it in the plugin's content folder, and add it to your level.</p>
+<p>It works like the engine's own Post Process Volume. Move, resize and stack it, let several volumes overlap, or tick <strong>Infinite Extent (Unbound)</strong> in the Details panel to affect the whole level.</p>
+<aside class="callout warning">
+<p class="callout-title">Your level needs an Advanced Post Process Volume</p>
+<p>Without one, the custom effects have nothing to read their settings from, and the scene can look distorted or oversaturated.</p>
+</aside>
+<h2 id="2-enable-the-effects-you-want">2. Enable the effects you want</h2>
+<p>Every effect is configured in the volume's Details panel. Setup is the same in singleplayer and multiplayer projects.</p>
+<aside class="callout warning">
+<p class="callout-title">Some effects start disabled</p>
+<p><strong>Film Grain</strong>, <strong>Chromatic Aberration</strong> and <strong>Lens Distortion</strong> are disabled by default (intensity <code>0.0</code>). Raise the intensity above <code>0.0</code> to enable them.</p>
+<p>At exactly <code>0.0</code> the effect does not run and costs nothing. Any small value, such as <code>0.05</code>, has the full performance cost of the effect.</p>
+</aside>
+<h2 id="3-turn-hlslens-on-or-off-at-runtime">3. Turn HLSLens on or off at runtime</h2>
+<p>You can disable and re-enable the plugin without restarting the editor:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r.HLSLens.Enable 0</code></td>
+<td>Disables the plugin. Your Advanced Post Process Volumes stay in the level.</td>
+</tr>
+<tr>
+<td><code>r.HLSLens.Enable 1</code></td>
+<td>Re-enables it.</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout warning">
+<p class="callout-title">Also hide your volumes</p>
+<p>When you disable the plugin this way, also hide or disable your Advanced Post Process Volumes. The engine's native post-processing was not designed around HLSLens' settings, and running both together can make the scene look darker than it should.</p>
+</aside>
+<p>More commands are listed under <a href="console-variables.html">Console variables</a>.</p>
+
+      <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="installation.html"><span>Previous</span>Installation</a>
+      <a class="next" href="lens-flares.html"><span>Next</span>Lens flares</a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

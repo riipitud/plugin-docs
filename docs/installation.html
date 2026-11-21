@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation · HLSLens documentation</title>
+  <meta name="description" content="How to install and enable HLSLens in an Unreal Engine 5 project.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <span class="wordmark"><b>HLSL</b>ens</span>
+      <span class="brand-sub">Documentation</span>
+    </a>
+    <a class="menu-link" href="#site-nav">Menu</a>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="site-nav" aria-label="Documentation">
+      <p class="nav-group">Getting started</p>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="installation.html" aria-current="page">Installation</a>
+        </li>
+        <li><a href="quick-start.html">Quick start</a></li>
+      </ul>
+      <p class="nav-group">Effects</p>
+      <ul>
+        <li><a href="lens-flares.html">Lens flares</a></li>
+        <li><a href="bloom.html">Bloom</a></li>
+        <li><a href="halation.html">Halation</a></li>
+        <li><a href="chromatic-aberration.html">Chromatic aberration</a></li>
+        <li><a href="film-grain.html">Film grain</a></li>
+        <li><a href="lens-distortion.html">Lens distortion</a></li>
+        <li><a href="vignette.html">Vignette and damage indicators</a></li>
+      </ul>
+      <p class="nav-group">Color</p>
+      <ul>
+        <li><a href="tonemapper.html">Tonemapper</a></li>
+        <li><a href="lut-blending.html">LUT blending</a></li>
+      </ul>
+      <p class="nav-group">Reference</p>
+      <ul>
+        <li><a href="console-variables.html">Console variables</a></li>
+        <li><a href="performance.html">Performance</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <p class="kicker">Getting started</p>
+      <h1>Installation</h1>
+
+<p>Getting HLSLens into a project takes three steps.</p>
+<ol>
+<li>
+<p><strong>Create or open an Unreal Engine 5 project.</strong></p>
+<p>The examples in this documentation use the <strong>First Person</strong> template in Unreal Engine 5.8. The Third Person template works the same way, though some names may differ.</p>
+</li>
+<li>
+<p><strong>Install the plugin.</strong></p>
+<p>Install HLSLens from Fab (the Epic Marketplace), or copy the plugin into your project's <code>Plugins</code> folder:</p>
+<p><code>text
+YourProjectName/
+└── Plugins/
+    └── HLSLens/</code></p>
+<p>If the <code>Plugins</code> folder does not exist, create it.</p>
+</li>
+<li>
+<p><strong>Enable the plugin.</strong></p>
+<p>In the editor, go to <strong>Edit → Plugins</strong>, search for <strong>HLSLens</strong> and enable it. Restart the editor if prompted.</p>
+</li>
+</ol>
+<figure>
+  <!-- Replace with: assets/images/installation/plugins-folder.png -->
+  <img src="assets/placeholder.svg" alt="The project folder with the Plugins folder highlighted">
+  <figcaption>Create the highlighted <code>Plugins</code> folder if you do not have it, then add the <code>HLSLens</code> folder into it.</figcaption>
+</figure>
+<aside class="callout tip">
+<p class="callout-title">Next step</p>
+<p>Continue with the <a href="quick-start.html">Quick start</a> to add the Advanced Post Process Volume and enable the effects.</p>
+</aside>
+
+      <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="index.html"><span>Previous</span>Overview</a>
+      <a class="next" href="quick-start.html"><span>Next</span>Quick start</a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
