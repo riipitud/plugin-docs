@@ -15,14 +15,16 @@
       <span class="wordmark"><b>HLSL</b>ens</span>
       <span class="brand-sub">Documentation</span>
     </a>
+    <a class="menu-link" href="#site-nav">Menu</a>
   </header>
 
   <div class="layout">
-    <nav class="sidebar" aria-label="Documentation">
+    <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
         <li><a href="index.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick start</a></li>
       </ul>
       <p class="nav-group">Effects</p>
       <ul>
@@ -34,6 +36,22 @@
             <li><a href="#example">Example</a></li>
           </ul>
         </li>
+        <li><a href="chromatic-aberration.html">Chromatic aberration</a></li>
+        <li><a href="film-grain.html">Film grain</a></li>
+        <li><a href="lens-distortion.html">Lens distortion</a></li>
+        <li><a href="vignette.html">Vignette and damage indicators</a></li>
+      </ul>
+      <p class="nav-group">Color</p>
+      <ul>
+        <li><a href="tonemapper.html">Tonemapper</a></li>
+        <li><a href="lut-blending.html">LUT blending</a></li>
+      </ul>
+      <p class="nav-group">Reference</p>
+      <ul>
+        <li><a href="console-variables.html">Console variables</a></li>
+        <li><a href="performance.html">Performance</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
       </ul>
     </nav>
 
@@ -45,7 +63,7 @@
 
 <p>It comes from the film itself. Light passes through the film, bounces off the back of it and exposes the film a second time, so a soft glow appears around the brightest spots. HLSLens recreates that look.</p>
 <p>The glow is deep red around lights that are only just bright enough and turns orange around the really bright ones. It doesn't simply copy the color of the light: you choose the glow colors yourself.</p>
-<p>Halation works really well with <a href="bloom.html">bloom</a>. It is also great for creating dreamy scenes.</p>
+<p>Halation works really well with <a href="bloom.html">bloom</a>. It is also great for creating dreamy scenes, like the last image in the <a href="gallery.html#dreamy">Gallery</a>.</p>
 <div class="glance">
 <dl>
 <dt>Where to find it</dt>
@@ -119,6 +137,7 @@
 
       <nav class="pager" aria-label="Previous and next page">
       <a class="prev" href="bloom.html"><span>Previous</span>Bloom</a>
+      <a class="next" href="chromatic-aberration.html"><span>Next</span>Chromatic aberration</a>
       </nav>
     </main>
   </div>

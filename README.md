@@ -6,10 +6,7 @@ build step or third-party code. Everything lives in `docs/`:
 ```text
 docs/
 ├── index.html          Overview
-├── installation.html
-├── lens-flares.html
-├── bloom.html
-├── halation.html
+├── *.html              One file per page (installation.html, bloom.html, ...)
 ├── style.css           All styling (colours are at the top)
 └── assets/
     ├── favicon.png

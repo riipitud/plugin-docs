@@ -15,26 +15,45 @@
       <span class="wordmark"><b>HLSL</b>ens</span>
       <span class="brand-sub">Documentation</span>
     </a>
+    <a class="menu-link" href="#site-nav">Menu</a>
   </header>
 
   <div class="layout">
-    <nav class="sidebar" aria-label="Documentation">
+    <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
         <li><a href="index.html" aria-current="page">Overview</a>
           <ul class="on-page">
-            <li><a href="#documentation">Documentation</a></li>
             <li><a href="#before-you-start">Before you start</a></li>
-            <li><a href="#other-features">Other features</a></li>
+            <li><a href="#effects">Effects</a></li>
+            <li><a href="#color">Color</a></li>
+            <li><a href="#reference">Reference</a></li>
           </ul>
         </li>
         <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick start</a></li>
       </ul>
       <p class="nav-group">Effects</p>
       <ul>
         <li><a href="lens-flares.html">Lens flares</a></li>
         <li><a href="bloom.html">Bloom</a></li>
         <li><a href="halation.html">Halation</a></li>
+        <li><a href="chromatic-aberration.html">Chromatic aberration</a></li>
+        <li><a href="film-grain.html">Film grain</a></li>
+        <li><a href="lens-distortion.html">Lens distortion</a></li>
+        <li><a href="vignette.html">Vignette and damage indicators</a></li>
+      </ul>
+      <p class="nav-group">Color</p>
+      <ul>
+        <li><a href="tonemapper.html">Tonemapper</a></li>
+        <li><a href="lut-blending.html">LUT blending</a></li>
+      </ul>
+      <p class="nav-group">Reference</p>
+      <ul>
+        <li><a href="console-variables.html">Console variables</a></li>
+        <li><a href="performance.html">Performance</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
       </ul>
     </nav>
 
@@ -45,25 +64,7 @@
 <p class="lead">HLSLens replaces parts of Unreal Engine 5's post-processing with custom effects written in HLSL.</p>
 
 <p>The plugin adds its own volume, the <strong>Advanced Post Process Volume</strong>. Every setting lives in that volume's Details panel, so it works like the engine's own Post Process Volume. You don't need <code>.ini</code> files or console variables. No engine files are deleted or modified.</p>
-<h2 id="documentation">Documentation</h2>
-<div class="effects">
-<p><a href="installation.html">
-  <span class="name">Installation</span>
-  <span class="desc">Add the plugin to your project and enable it.</span>
-</a>
-<a href="lens-flares.html">
-  <span class="name">Lens flares</span>
-  <span class="desc">Ghosts, halo, streak and glare, Lens Flare Profiles and the five presets.</span>
-</a>
-<a href="bloom.html">
-  <span class="name">Bloom</span>
-  <span class="desc">Threshold, falloff, Standard and Cinematic quality, dirt mask.</span>
-</a>
-<a href="halation.html">
-  <span class="name">Halation</span>
-  <span class="desc">The red-orange film glow around bright lights, and how it differs from bloom.</span>
-</a></p>
-</div>
+<p>New here? Start with <a href="installation.html">Installation</a> and <a href="quick-start.html">Quick start</a>.</p>
 <h2 id="before-you-start">Before you start</h2>
 <aside class="callout warning">
 <p class="callout-title">A volume is required</p>
@@ -72,20 +73,70 @@
 <ul>
 <li><strong>Most optional effects are off by default.</strong> Film Grain, Chromatic Aberration and Lens Distortion start at intensity <code>0.0</code>.</li>
 <li><strong>The Perceptual tonemapper changes your look.</strong> It shows emissive colors more accurately, so you will likely need to adjust some light colors. ACES remains available and works with all HLSLens effects.</li>
-<li><strong>Performance.</strong> HLSLens costs slightly more GPU time than the engine's default post-processing. See the Performance section for results.</li>
+<li><strong>Performance.</strong> HLSLens costs slightly more GPU time than the engine's default post-processing. See <a href="performance.html">Performance</a> for results.</li>
 <li><strong>Some features are left untouched.</strong> Motion blur, depth of field, anti-aliasing, global illumination and reflections work the same with HLSLens as they do with the engine's post-processing.</li>
 </ul>
-<h2 id="other-features">Other features</h2>
-<p>Pages for these are on the way.</p>
-<ul class="also">
-<li><strong>Tonemapper</strong> The engine's ACES, or the HLSLens Perceptual tonemapper, which keeps emissive lights closer to their true color. Brightness and hue controls for 12 color channels.</li>
-<li><strong>Chromatic aberration</strong> A Basic mode and a Dynamic Blurring mode with depth-based intensity, custom spectral colors and fringe blur.</li>
-<li><strong>Film grain</strong> Procedural or texture-based grain with optional chromatic grain.</li>
-<li><strong>Lens distortion</strong> Barrel and pincushion distortion.</li>
-<li><strong>Vignette and damage indicators</strong> A vignette with shape and falloff controls, plus a directional damage indicator driven by a world-space hit location (singleplayer only).</li>
-<li><strong>LUT blending</strong> Blend LUTs and color-correction settings by scene depth, a custom mask or time of day.</li>
-<li><strong>Debug tools</strong> On-screen overlays for the Perceptual tonemapper curve and for time-of-day blending.</li>
-</ul>
+<h2 id="effects">Effects</h2>
+<div class="effects">
+<p><a href="lens-flares.html">
+  <span class="name">Lens flares</span>
+  <span class="desc">Halo, glare and ghosts, each adjustable on its own. Glare comes in two styles: Three Streak and Directional.</span>
+</a>
+<a href="bloom.html">
+  <span class="name">Bloom</span>
+  <span class="desc">A Kawase-blur bloom designed to avoid the banding the engine's bloom can show in its falloff, with an optional threshold.</span>
+</a>
+<a href="halation.html">
+  <span class="name">Halation</span>
+  <span class="desc">A soft, film-like glow that spreads from the brightest highlights.</span>
+</a>
+<a href="chromatic-aberration.html">
+  <span class="name">Chromatic aberration</span>
+  <span class="desc">Basic and Spectral modes, depth masking, custom fringe colors and fringe blur.</span>
+</a>
+<a href="film-grain.html">
+  <span class="name">Film grain</span>
+  <span class="desc">Procedural or texture-based grain with optional chromatic grain.</span>
+</a>
+<a href="lens-distortion.html">
+  <span class="name">Lens distortion</span>
+  <span class="desc">Barrel and pincushion distortion.</span>
+</a>
+<a href="vignette.html">
+  <span class="name">Vignette and damage indicators</span>
+  <span class="desc">A vignette with shape and falloff controls, plus a directional damage indicator (singleplayer only).</span>
+</a></p>
+</div>
+<h2 id="color">Color</h2>
+<div class="effects">
+<p><a href="tonemapper.html">
+  <span class="name">Tonemapper</span>
+  <span class="desc">The engine's ACES, or the Perceptual tonemapper that keeps emissive lights closer to their true color. Controls for 12 color channels.</span>
+</a>
+<a href="lut-blending.html">
+  <span class="name">LUT blending</span>
+  <span class="desc">Blend LUTs and color correction settings by scene depth, a custom mask or time of day.</span>
+</a></p>
+</div>
+<h2 id="reference">Reference</h2>
+<div class="effects">
+<p><a href="console-variables.html">
+  <span class="name">Console variables</span>
+  <span class="desc">Turning the plugin on and off, debug overlays and other settings outside the volume.</span>
+</a>
+<a href="performance.html">
+  <span class="name">Performance</span>
+  <span class="desc">Benchmarks against the engine's default post-processing, and how to reduce the cost.</span>
+</a>
+<a href="troubleshooting.html">
+  <span class="name">Troubleshooting</span>
+  <span class="desc">Fixes for exposure, brightness, glare and other common problems.</span>
+</a>
+<a href="gallery.html">
+  <span class="name">Gallery</span>
+  <span class="desc">Engine default and HLSLens, side by side.</span>
+</a></p>
+</div>
 
       <nav class="pager" aria-label="Previous and next page">
       <a class="next" href="installation.html"><span>Next</span>Installation</a>

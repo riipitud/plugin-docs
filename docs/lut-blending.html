@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUT blending · HLSLens documentation</title>
+  <meta name="description" content="Blend LUTs and color correction by scene depth, a custom mask or time of day.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <span class="wordmark"><b>HLSL</b>ens</span>
+      <span class="brand-sub">Documentation</span>
+    </a>
+    <a class="menu-link" href="#site-nav">Menu</a>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="site-nav" aria-label="Documentation">
+      <p class="nav-group">Getting started</p>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick start</a></li>
+      </ul>
+      <p class="nav-group">Effects</p>
+      <ul>
+        <li><a href="lens-flares.html">Lens flares</a></li>
+        <li><a href="bloom.html">Bloom</a></li>
+        <li><a href="halation.html">Halation</a></li>
+        <li><a href="chromatic-aberration.html">Chromatic aberration</a></li>
+        <li><a href="film-grain.html">Film grain</a></li>
+        <li><a href="lens-distortion.html">Lens distortion</a></li>
+        <li><a href="vignette.html">Vignette and damage indicators</a></li>
+      </ul>
+      <p class="nav-group">Color</p>
+      <ul>
+        <li><a href="tonemapper.html">Tonemapper</a></li>
+        <li><a href="lut-blending.html" aria-current="page">LUT blending</a>
+          <ul class="on-page">
+            <li><a href="#turning-it-on">Turning it on</a></li>
+            <li><a href="#depth-based-blending">Depth-based blending</a></li>
+            <li><a href="#custom-mask-blending">Custom mask blending</a></li>
+            <li><a href="#time-of-day-blending">Time-of-Day blending</a></li>
+          </ul>
+        </li>
+      </ul>
+      <p class="nav-group">Reference</p>
+      <ul>
+        <li><a href="console-variables.html">Console variables</a></li>
+        <li><a href="performance.html">Performance</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <p class="kicker">Color</p>
+      <h1>LUT blending</h1>
+
+<p class="lead">LUT blending lets HLSLens blend between two color grades.</p>
+
+<p>Besides blending two LUTs by scene depth, a custom mask or time of day, it can also blend all of the other color correction settings. For example, you can give the shadows a warmer tint closer to the camera.</p>
+<p>Blending uses heavy caching, so on average the LUT shader pass runs less often than in the engine's native post-processing.</p>
+<h2 id="turning-it-on">Turning it on</h2>
+<p>Set <strong>Blend Mode</strong> in the <strong>LUT</strong> category to <strong>Depth-based</strong>, <strong>Custom mask</strong> or <strong>Time-of-Day</strong>.</p>
+<aside class="callout note">
+<p class="callout-title">Note</p>
+<p>Only one blend mode can be used at a time.</p>
+</aside>
+<h2 id="depth-based-blending">Depth-based blending</h2>
+<p>In Depth-based mode, a <strong>Depth Blend</strong> category appears under the <strong>LUT</strong> category. It sets where the near/far LUT transition happens, along with other options. Every setting has a tooltip in the editor.</p>
+<figure>
+  <!-- Replace with: assets/images/lut-blending/depth-desaturate.png -->
+  <img src="assets/placeholder.svg" alt="Depth-based blending desaturating the background">
+  <figcaption>Depth-based LUT blending desaturates the background while the foreground stays saturated.</figcaption>
+</figure>
+<p>It can also create distant fog, using a LUT, the color correction settings or both.</p>
+<figure>
+  <!-- Replace with: assets/images/lut-blending/depth-fog-night.png -->
+  <img src="assets/placeholder.svg" alt="Distant fog made with depth-based blending">
+  <figcaption>Distant fog made with depth-based blending.</figcaption>
+</figure>
+<figure>
+  <!-- Replace with: assets/images/lut-blending/depth-fog-day.png -->
+  <img src="assets/placeholder.svg" alt="Stylized dark blue fog during the day">
+  <figcaption>The same idea during the day, with the fog kept stylized and dark blue. The colors change completely depending on the distance from the camera.</figcaption>
+</figure>
+<h2 id="custom-mask-blending">Custom mask blending</h2>
+<p>In Custom mask mode you add a grayscale <strong>Custom Blend Mask</strong> texture. The plugin uses it to map the primary and secondary LUTs and color correction groups: black is channel A and white is channel B. The texture is stretched to fill the screen.</p>
+<p>This is useful for weapon scopes. You can tint, desaturate or darken the scene seen through a scope, or the scene around it.</p>
+<div class="grid">
+<figure>
+  <!-- Replace with: assets/images/lut-blending/scope-1.png -->
+  <img src="assets/placeholder.svg" alt="Desaturated scene with a normal-color scope view">
+  <figcaption>The scene is desaturated. The scope shows it with normal saturation and colors.</figcaption>
+</figure>
+<figure>
+  <!-- Replace with: assets/images/lut-blending/scope-2.png -->
+  <img src="assets/placeholder.svg" alt="Saturated, darkened scene with a desaturated scope view">
+  <figcaption>The scene is saturated and darkened. The scope is desaturated.</figcaption>
+</figure>
+</div>
+<aside class="callout warning">
+<p class="callout-title">Moving scopes</p>
+<p>LUT blending needs the scope's exact position on screen, so a moving scope has to be accounted for. You could drive the mask with a render target, or only show the effect when the weapon is fairly still.</p>
+</aside>
+<p>Custom masks also work for UI. Unreal lets you blur and tint the background of UI elements, but not change the colors of the scene itself. To saturate or desaturate the scene behind a HUD element, use a custom mask.</p>
+<h2 id="time-of-day-blending">Time-of-Day blending</h2>
+<p>Time-of-Day mode needs the current time. Pass it to the <strong>Post Process Settings Subsystem</strong>, and HLSLens keeps track of it and updates the blend, smoothly transitioning both the LUTs and the color correction settings. You don't need two post-process volumes whose weights you change by hand.</p>
+<h3 id="setting-it-up">Setting it up</h3>
+<ol>
+<li>Open a Blueprint that has access to your project's time, for example a clock Blueprint or a third-party day and night system.</li>
+<li>In the graph, search for <strong>Post Process Settings Subsystem</strong>.</li>
+<li>Drag off the subsystem and type <strong>Set time</strong>. There are several versions, and each one has a comment describing the time format it takes. Pick the one that matches how your project stores time.</li>
+<li>Call it often, every frame or every second, depending on how smooth you want the transition to be.</li>
+</ol>
+<figure>
+  <!-- Replace with: assets/images/lut-blending/time-of-day-blueprint.png -->
+  <img src="assets/placeholder.svg" alt="Blueprint setup for Time-of-Day LUT blending">
+  <figcaption>Setting up Time-of-Day LUT blending in a Blueprint.</figcaption>
+</figure>
+<p>To see what the blend is doing, enable the debug overlay with <code>r.HLSLens.TimeOfDay.Debug 1</code>. See <a href="console-variables.html">Console variables</a>.</p>
+<h3 id="choosing-when-day-and-night-start">Choosing when day and night start</h3>
+<p>The <strong>Time of Day: Time thresholds</strong> settings in the <strong>LUT</strong> category decide when the day/night transitions happen. They come with default values.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Night to Day Start</td>
+<td>When the day LUT starts blending in. At 4 (am), that is the exact moment the day LUT is added to the blend.</td>
+</tr>
+<tr>
+<td>Night to Day End</td>
+<td>When the night LUT is fully blended away. At 8 (am), the day LUT becomes 100% of the blend.</td>
+</tr>
+<tr>
+<td>Day to Night Start / End</td>
+<td>The same, with the LUTs swapped.</td>
+</tr>
+<tr>
+<td>Minutes</td>
+<td>Each threshold also has minutes, so a transition can start at 4:45, for example. Minutes are clamped to 0–59.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The debug overlay makes this easier to follow:</p>
+<figure>
+  <!-- Replace with: assets/images/lut-blending/time-of-day-debug.png -->
+  <img src="assets/placeholder.svg" alt="The Time-of-Day debug overlay">
+  <figcaption>The time is 5:16 am. Night to Day Start is 4:00 and Night to Day End is 8:00. 5:16 is closer to 4:00, so the night LUT (LUT B) still has the larger weight, 76%.</figcaption>
+</figure>
+
+      <nav class="pager" aria-label="Previous and next page">
+      <a class="prev" href="tonemapper.html"><span>Previous</span>Tonemapper</a>
+      <a class="next" href="console-variables.html"><span>Next</span>Console variables</a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

@@ -54,9 +54,21 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- Header ---------- */
 
 .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   background: var(--ink);
   border-bottom: 1px solid #2a2418;
   padding: 0 24px;
+}
+
+.menu-link {
+  display: none;
+  color: var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
 }
 
 .brand {
@@ -371,27 +383,27 @@ figcaption {
 
 @media (max-width: 860px) {
   .layout {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 0;
-    padding: 0 16px 56px;
+    padding: 28px 16px 40px;
   }
   .site-header { padding: 0 16px; }
   .brand-sub { display: none; }
 
+  .menu-link { display: block; }
+
+  /* The menu moves below the page content; "Menu" in the header jumps to it */
+  .layout > .sidebar { order: 2; align-self: stretch; }
   .sidebar {
     position: static;
     max-height: none;
-    margin: 0 -16px 28px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
+    margin: 40px -16px 0;
+    padding: 24px 16px 8px;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 0;
   }
-  .sidebar .nav-group { display: none; }
-  .sidebar ul { display: contents; }
   .sidebar .on-page { display: none; }
-  .sidebar li { margin: 0; }
 
   h1 { font-size: 1.8rem; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
