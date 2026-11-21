@@ -41,6 +41,7 @@
       <ul>
         <li><a href="tonemapper.html">Tonemapper</a></li>
         <li><a href="lut-blending.html">LUT blending</a></li>
+        <li><a href="local-exposure.html">Local exposure</a></li>
       </ul>
       <p class="nav-group">Reference</p>
       <ul>
@@ -55,35 +56,30 @@
       <p class="kicker">Getting started</p>
       <h1>Installation</h1>
 
-<p>Getting HLSLens into a project takes three steps.</p>
 <ol>
 <li>
 <p><strong>Create or open an Unreal Engine 5 project.</strong></p>
-<p>The examples in this documentation use the <strong>First Person</strong> template in Unreal Engine 5.8. The Third Person template works the same way, though some names may differ.</p>
+<p>I made the examples in this documentation with the First Person template in Unreal Engine 5.8. The Third Person template works the same, some names are just different.</p>
 </li>
 <li>
 <p><strong>Install the plugin.</strong></p>
-<p>Install HLSLens from Fab (the Epic Marketplace), or copy the plugin into your project's <code>Plugins</code> folder:</p>
+<p>Install HLSLens from Fab, or copy the plugin folder into your project's <code>Plugins</code> folder. If there's no <code>Plugins</code> folder yet, create one next to your <code>.uproject</code> file:</p>
 <p><code>text
 YourProjectName/
 └── Plugins/
     └── HLSLens/</code></p>
-<p>If the <code>Plugins</code> folder does not exist, create it.</p>
 </li>
 <li>
-<p><strong>Enable the plugin.</strong></p>
-<p>In the editor, go to <strong>Edit → Plugins</strong>, search for <strong>HLSLens</strong> and enable it. Restart the editor if prompted.</p>
+<p><strong>Enable it.</strong></p>
+<p>In the editor go to <strong>Edit → Plugins</strong>, search for HLSLens and enable it. Restart the editor when it asks.</p>
 </li>
 </ol>
 <figure>
   <!-- Replace with: assets/images/installation/plugins-folder.png -->
   <img src="assets/placeholder.svg" alt="The project folder with the Plugins folder highlighted">
-  <figcaption>Create the highlighted <code>Plugins</code> folder if you do not have it, then add the <code>HLSLens</code> folder into it.</figcaption>
+  <figcaption>Create the highlighted <code>Plugins</code> folder if you don't have it, then put the <code>HLSLens</code> folder inside.</figcaption>
 </figure>
-<aside class="callout tip">
-<p class="callout-title">Next step</p>
-<p>Continue with the <a href="quick-start.html">Quick start</a> to add the Advanced Post Process Volume and enable the effects.</p>
-</aside>
+<p>Next, the <a href="quick-start.html">Quick start</a> shows how to add the volume and turn on the effects.</p>
 
       <nav class="pager" aria-label="Previous and next page">
       <a class="prev" href="index.html"><span>Previous</span>Overview</a>

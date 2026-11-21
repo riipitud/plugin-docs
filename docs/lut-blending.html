@@ -41,12 +41,13 @@
         <li><a href="tonemapper.html">Tonemapper</a></li>
         <li><a href="lut-blending.html" aria-current="page">LUT blending</a>
           <ul class="on-page">
-            <li><a href="#turning-it-on">Turning it on</a></li>
+            <li><a href="#blend-modes">Blend modes</a></li>
             <li><a href="#depth-based-blending">Depth-based blending</a></li>
             <li><a href="#custom-mask-blending">Custom mask blending</a></li>
             <li><a href="#time-of-day-blending">Time-of-Day blending</a></li>
           </ul>
         </li>
+        <li><a href="local-exposure.html">Local exposure</a></li>
       </ul>
       <p class="nav-group">Reference</p>
       <ul>
@@ -61,24 +62,72 @@
       <p class="kicker">Color</p>
       <h1>LUT blending</h1>
 
-<p class="lead">LUT blending lets HLSLens blend between two color grades.</p>
-
-<p>Besides blending two LUTs by scene depth, a custom mask or time of day, it can also blend all of the other color correction settings. For example, you can give the shadows a warmer tint closer to the camera.</p>
-<p>Blending uses heavy caching, so on average the LUT shader pass runs less often than in the engine's native post-processing.</p>
-<h2 id="turning-it-on">Turning it on</h2>
-<p>Set <strong>Blend Mode</strong> in the <strong>LUT</strong> category to <strong>Depth-based</strong>, <strong>Custom mask</strong> or <strong>Time-of-Day</strong>.</p>
-<aside class="callout note">
-<p class="callout-title">Note</p>
-<p>Only one blend mode can be used at a time.</p>
-</aside>
+<p>LUT blending lets one volume hold two complete color grades and blend between them. It's not just two LUT textures: each grade has the full set of color correction settings too, so you can, for example, give the shadows a warmer tint close to the camera and a colder one in the distance.</p>
+<p>The two grades are <strong>ChannelA</strong> and <strong>ChannelB</strong> in the Color Correction category. ChannelA is always there. ChannelB appears once you pick a blend mode that uses it.</p>
+<p>The blending is cached heavily, so on average the LUT pass runs less often than in the engine's own post-processing.</p>
+<h2 id="blend-modes">Blend modes</h2>
+<p>Set <strong>Blend Mode</strong> in the LUT category. Only one mode can be active at a time.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Blend Mode</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uniform (Screen-Wide)</td>
+<td>The default. No blending, only ChannelA is used, the same as a normal volume.</td>
+</tr>
+<tr>
+<td>Depth-Based (Near to Far)</td>
+<td>ChannelA close to the camera, ChannelB far away.</td>
+</tr>
+<tr>
+<td>Custom Mask</td>
+<td>A grayscale texture decides where each channel shows on screen.</td>
+</tr>
+<tr>
+<td>Time of Day</td>
+<td>ChannelA during the day, ChannelB at night, blended by the current time.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Blend Sharpness</strong> (default 1, range 0.1 to 10) appears for Depth-Based and Custom Mask. It controls the shape of the transition: higher values give a harder edge between the two grades.</p>
 <h2 id="depth-based-blending">Depth-based blending</h2>
-<p>In Depth-based mode, a <strong>Depth Blend</strong> category appears under the <strong>LUT</strong> category. It sets where the near/far LUT transition happens, along with other options. Every setting has a tooltip in the editor.</p>
+<p>Everything closer than <strong>Blend Distance Start</strong> uses ChannelA, everything beyond <strong>Blend Distance End</strong> uses ChannelB, and the space between is a smooth blend. You'll find these in the <strong>Depth Blend</strong> group.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blend Distance Start</td>
+<td>Distance in meters where the blend from ChannelA to ChannelB begins.</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Blend Distance End</td>
+<td>Distance in meters where ChannelB is fully active. Always keep it larger than Start.</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Invert Depth Blend</td>
+<td>Swaps the direction, so near pixels use ChannelB and far pixels ChannelA.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table></div>
 <figure>
   <!-- Replace with: assets/images/lut-blending/depth-desaturate.png -->
   <img src="assets/placeholder.svg" alt="Depth-based blending desaturating the background">
-  <figcaption>Depth-based LUT blending desaturates the background while the foreground stays saturated.</figcaption>
+  <figcaption>The background is desaturated while the foreground keeps its colors.</figcaption>
 </figure>
-<p>It can also create distant fog, using a LUT, the color correction settings or both.</p>
+<p>It's also an easy way to make distant fog, with a LUT, with the color correction settings, or both.</p>
 <figure>
   <!-- Replace with: assets/images/lut-blending/depth-fog-night.png -->
   <img src="assets/placeholder.svg" alt="Distant fog made with depth-based blending">
@@ -87,81 +136,121 @@
 <figure>
   <!-- Replace with: assets/images/lut-blending/depth-fog-day.png -->
   <img src="assets/placeholder.svg" alt="Stylized dark blue fog during the day">
-  <figcaption>The same idea during the day, with the fog kept stylized and dark blue. The colors change completely depending on the distance from the camera.</figcaption>
+  <figcaption>The same idea during the day. I wanted the fog to stay stylized and dark blue, and you can see how completely the colors change with distance.</figcaption>
 </figure>
 <h2 id="custom-mask-blending">Custom mask blending</h2>
-<p>In Custom mask mode you add a grayscale <strong>Custom Blend Mask</strong> texture. The plugin uses it to map the primary and secondary LUTs and color correction groups: black is channel A and white is channel B. The texture is stretched to fill the screen.</p>
-<p>This is useful for weapon scopes. You can tint, desaturate or darken the scene seen through a scope, or the scene around it.</p>
+<p>Add a grayscale texture as the <strong>Custom Blend Mask</strong>. Black shows ChannelA, white shows ChannelB, and grey mixes them. The texture is stretched to fill the screen whatever its size or aspect ratio.</p>
+<p>This is really useful for weapon scopes. You can tint, desaturate or darken what's seen through the scope, or everything around it.</p>
 <div class="grid">
 <figure>
   <!-- Replace with: assets/images/lut-blending/scope-1.png -->
   <img src="assets/placeholder.svg" alt="Desaturated scene with a normal-color scope view">
-  <figcaption>The scene is desaturated. The scope shows it with normal saturation and colors.</figcaption>
+  <figcaption>The scene is desaturated, the scope shows normal colors.</figcaption>
 </figure>
 <figure>
   <!-- Replace with: assets/images/lut-blending/scope-2.png -->
   <img src="assets/placeholder.svg" alt="Saturated, darkened scene with a desaturated scope view">
-  <figcaption>The scene is saturated and darkened. The scope is desaturated.</figcaption>
+  <figcaption>The scene is saturated and darker, the scope is desaturated.</figcaption>
 </figure>
 </div>
 <aside class="callout warning">
 <p class="callout-title">Moving scopes</p>
-<p>LUT blending needs the scope's exact position on screen, so a moving scope has to be accounted for. You could drive the mask with a render target, or only show the effect when the weapon is fairly still.</p>
+<p>The mask is fixed to the screen, so it has to match where the scope actually is. If the scope moves, drive the mask from a render target, or only show the effect when the weapon is fairly still.</p>
 </aside>
-<p>Custom masks also work for UI. Unreal lets you blur and tint the background of UI elements, but not change the colors of the scene itself. To saturate or desaturate the scene behind a HUD element, use a custom mask.</p>
+<p>It works for UI too. Unreal can blur and tint the background of a widget, but it can't change the colors of the scene behind it. With a custom mask you can saturate or desaturate the scene behind a HUD element.</p>
+<p>Virtual textures don't work with post-processing, the volume warns you if you pick one as a mask.</p>
 <h2 id="time-of-day-blending">Time-of-Day blending</h2>
-<p>Time-of-Day mode needs the current time. Pass it to the <strong>Post Process Settings Subsystem</strong>, and HLSLens keeps track of it and updates the blend, smoothly transitioning both the LUTs and the color correction settings. You don't need two post-process volumes whose weights you change by hand.</p>
-<h3 id="setting-it-up">Setting it up</h3>
+<p>In this mode ChannelA is the day look and ChannelB the night look. You tell HLSLens what time it is, and it blends both the LUTs and the color correction settings for you. No need for two volumes with weights you change by hand.</p>
+<h3 id="passing-in-the-time">Passing in the time</h3>
+<p>The time goes to the <strong>Post Process Settings Subsystem</strong>:</p>
 <ol>
-<li>Open a Blueprint that has access to your project's time, for example a clock Blueprint or a third-party day and night system.</li>
-<li>In the graph, search for <strong>Post Process Settings Subsystem</strong>.</li>
-<li>Drag off the subsystem and type <strong>Set time</strong>. There are several versions, and each one has a comment describing the time format it takes. Pick the one that matches how your project stores time.</li>
-<li>Call it often, every frame or every second, depending on how smooth you want the transition to be.</li>
+<li>Open a Blueprint that knows the time, for example your clock Blueprint or a day and night system.</li>
+<li>Search for <strong>Post Process Settings Subsystem</strong> in the graph.</li>
+<li>Drag off it and type <strong>Set Time</strong> to see the setters, then pick the one that matches your time format.</li>
+<li>Call it regularly, every frame or every second, depending on how smooth you want it.</li>
 </ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Takes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set Time Of Day Hours 24</td>
+<td>Decimal hours. 14.5 is 2:30 PM.</td>
+</tr>
+<tr>
+<td>Set Time Of Day Hours Minutes</td>
+<td>Hours and minutes as two integers.</td>
+</tr>
+<tr>
+<td>Set Time Of Day Continental 2400</td>
+<td>0 to 2400. 1430 is 2:30 PM.</td>
+</tr>
+<tr>
+<td>Set Time Of Day Normalized</td>
+<td>0 to 1. 0.25 is 6 AM, 0.5 noon, 0.75 6 PM.</td>
+</tr>
+<tr>
+<td>Set Time Of Day Timecode</td>
+<td>An Unreal Timecode.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Values outside the range wrap around, so 25 hours is 1 AM.</p>
 <figure>
   <!-- Replace with: assets/images/lut-blending/time-of-day-blueprint.png -->
   <img src="assets/placeholder.svg" alt="Blueprint setup for Time-of-Day LUT blending">
   <figcaption>Setting up Time-of-Day LUT blending in a Blueprint.</figcaption>
 </figure>
-<p>To see what the blend is doing, enable the debug overlay with <code>r.HLSLens.TimeOfDay.Debug 1</code>. See <a href="console-variables.html">Console variables</a>.</p>
-<h3 id="choosing-when-day-and-night-start">Choosing when day and night start</h3>
-<p>The <strong>Time of Day: Time thresholds</strong> settings in the <strong>LUT</strong> category decide when the day/night transitions happen. They come with default values.</p>
+<h3 id="time-jumps">Time jumps</h3>
+<p>If the time jumps by more than 15 minutes, for example when the player sleeps or you skip time in a cutscene, the blend catches up smoothly in a fraction of a second instead of snapping. You can change that with <strong>Set Time Smoothing</strong>: the first value is how many seconds it takes to close half the gap (0.4 by default, 0 turns smoothing off), and the second is how big a jump in minutes counts. After a level load, or whenever you do want a hard cut, call <strong>Snap Time Of Day Normalized</strong> instead.</p>
+<h3 id="when-day-and-night-start">When day and night start</h3>
+<p>The <strong>Time of Day: Time thresholds</strong> group in the LUT category sets the transitions. Each threshold has hours and minutes (0 to 59).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Setting</th>
-<th>What it does</th>
+<th>Threshold</th>
+<th>What it means</th>
+<th>Default</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Night to Day Start</td>
-<td>When the day LUT starts blending in. At 4 (am), that is the exact moment the day LUT is added to the blend.</td>
+<td>The day look starts blending in.</td>
+<td>5:00</td>
 </tr>
 <tr>
 <td>Night to Day End</td>
-<td>When the night LUT is fully blended away. At 8 (am), the day LUT becomes 100% of the blend.</td>
+<td>The night look is fully gone.</td>
+<td>6:00</td>
 </tr>
 <tr>
-<td>Day to Night Start / End</td>
-<td>The same, with the LUTs swapped.</td>
+<td>Day to Night Start</td>
+<td>The night look starts blending in.</td>
+<td>18:00</td>
 </tr>
 <tr>
-<td>Minutes</td>
-<td>Each threshold also has minutes, so a transition can start at 4:45, for example. Minutes are clamped to 0–59.</td>
+<td>Day to Night End</td>
+<td>Fully night.</td>
+<td>19:00</td>
 </tr>
 </tbody>
 </table></div>
-<p>The debug overlay makes this easier to follow:</p>
+<p>So with the defaults it's fully night until 5:00, fully day from 6:00 to 18:00 and fully night again after 19:00. The blend in between eases in and out rather than moving at a constant speed.</p>
+<p>To see what the blend is doing, turn on the overlay with <code>r.HLSLens.TimeOfDay.Debug 1</code>. It shows the current time, how much of each LUT is used and a 24-hour timeline.</p>
 <figure>
   <!-- Replace with: assets/images/lut-blending/time-of-day-debug.png -->
   <img src="assets/placeholder.svg" alt="The Time-of-Day debug overlay">
-  <figcaption>The time is 5:16 am. Night to Day Start is 4:00 and Night to Day End is 8:00. 5:16 is closer to 4:00, so the night LUT (LUT B) still has the larger weight, 76%.</figcaption>
+  <figcaption>Here the time is 5:16, with Night to Day set from 4:00 to 8:00. Because the blend eases in, the night LUT (LUT B) still has most of the weight at 76%.</figcaption>
 </figure>
 
       <nav class="pager" aria-label="Previous and next page">
       <a class="prev" href="tonemapper.html"><span>Previous</span>Tonemapper</a>
-      <a class="next" href="console-variables.html"><span>Next</span>Console variables</a>
+      <a class="next" href="local-exposure.html"><span>Next</span>Local exposure</a>
       </nav>
     </main>
   </div>

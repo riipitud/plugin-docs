@@ -40,6 +40,7 @@
       <ul>
         <li><a href="tonemapper.html">Tonemapper</a></li>
         <li><a href="lut-blending.html">LUT blending</a></li>
+        <li><a href="local-exposure.html">Local exposure</a></li>
       </ul>
       <p class="nav-group">Reference</p>
       <ul>
@@ -61,16 +62,10 @@
       <p class="kicker">Reference</p>
       <h1>Performance</h1>
 
-<p class="lead">HLSLens costs more GPU time than the engine's default post-processing.</p>
-
-<p>In every benchmark below it was slower than the engine's default setup (ACES tonemapper, lens flares and bloom). With a typical set of effects it added <strong>0.25 ms to 0.64 ms</strong> (about 12% to 23%). With every major effect enabled in the Soul City test it added 0.65 ms (about 46%), although the engine baseline in that test did not include chromatic aberration or film grain.</p>
-<p>The actual cost depends on your hardware, resolution and scene: how many bright surfaces there are when glare is used, which effects are enabled, which threshold mode bloom and lens flares use, whether any effect reads scene depth, and so on. Treat these numbers as examples, not guarantees.</p>
+<p>In short, HLSLens costs more GPU time than the engine's default post-processing. It was slower than the engine's default setup (ACES tonemapper, lens flares and bloom) in every benchmark below. With a typical set of effects it added <strong>0.25 to 0.64 ms</strong>, about 12% to 23%. With every major effect on in Soul City it added 0.65 ms (about 46%), but the engine had no chromatic aberration or film grain in that test, so it isn't a fair comparison.</p>
+<p>Your numbers will be different. The cost depends on your hardware and resolution, and on the scene: how many bright surfaces there are when glare is on, which effects you use, which threshold mode bloom and lens flares use, whether anything reads scene depth, and so on. Take these as examples, not promises.</p>
 <h2 id="reducing-the-cost">Reducing the cost</h2>
-<ul>
-<li><strong>Leave unused effects at intensity <code>0.0</code>.</strong> They don't run at all.</li>
-<li><strong>Use the Directional glare instead of Three Streak.</strong> It was 0.19 ms cheaper in the custom test level.</li>
-<li><strong>Use ACES instead of the Perceptual tonemapper.</strong> It saved about 0.14 ms in the same level.</li>
-</ul>
+<p>Leave unused effects at exactly 0.0, then they don't run at all. Switching the glare from Three Streak to Directional Blur saved 0.19 ms in the custom test level, and ACES instead of the Perceptual tonemapper saved about 0.14 ms there. Setting <a href="bloom.html#threshold">threshold mode</a> to Shared when you use both bloom and lens flares also helps, and the lens flare profile has a Performance quality option.</p>
 <h2 id="benchmark-summary">Benchmark summary</h2>
 <p>The engine default in every test: ACES tonemapper, lens flares and bloom.</p>
 <div class="table-wrap"><table>
@@ -108,14 +103,14 @@
 <tr>
 <td>4</td>
 <td>Custom level</td>
-<td>ACES tonemapper, lens flares (Directional glare), bloom, halation</td>
+<td>ACES tonemapper, lens flares (Directional Blur glare), bloom, halation</td>
 <td>2.74 / 3.06 ms</td>
 <td>+0.32 ms (+12%)</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Custom level</td>
-<td>Perceptual tonemapper, lens flares (Directional glare), bloom, halation</td>
+<td>Perceptual tonemapper, lens flares (Directional Blur glare), bloom, halation</td>
 <td>2.74 / 3.20 ms</td>
 <td>+0.46 ms (+17%)</td>
 </tr>
@@ -167,13 +162,13 @@
 <figure>
   <!-- Replace with: assets/images/performance/custom-test-4.png -->
   <img src="assets/placeholder.svg" alt="HLSLens test 4 cost">
-  <figcaption>Test 4: 3.06 ms (ACES tonemapper, Directional glare, bloom, halation). +0.32 ms, about 12%.</figcaption>
+  <figcaption>Test 4: 3.06 ms (ACES tonemapper, Directional Blur glare, bloom, halation). +0.32 ms, about 12%.</figcaption>
 </figure>
 </div>
 <figure>
   <!-- Replace with: assets/images/performance/custom-test-5.png -->
   <img src="assets/placeholder.svg" alt="HLSLens test 5 cost">
-  <figcaption>Test 5: 3.20 ms (Perceptual tonemapper, Directional glare, bloom, halation). +0.46 ms, about 17%.</figcaption>
+  <figcaption>Test 5: 3.20 ms (Perceptual tonemapper, Directional Blur glare, bloom, halation). +0.46 ms, about 17%.</figcaption>
 </figure>
 
       <nav class="pager" aria-label="Previous and next page">

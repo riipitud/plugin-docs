@@ -35,9 +35,9 @@
         <li><a href="film-grain.html" aria-current="page">Film grain</a>
           <ul class="on-page">
             <li><a href="#how-it-works">How it works</a></li>
-            <li><a href="#grain-settings">Grain settings</a></li>
-            <li><a href="#tonal-response">Tonal response</a></li>
-            <li><a href="#texture-mode">Texture mode</a></li>
+            <li><a href="#grain">Grain</a></li>
+            <li><a href="#values-shadows-midtones-and-highlights">Values: shadows, midtones and highlights</a></li>
+            <li><a href="#texture">Texture</a></li>
           </ul>
         </li>
         <li><a href="lens-distortion.html">Lens distortion</a></li>
@@ -47,6 +47,7 @@
       <ul>
         <li><a href="tonemapper.html">Tonemapper</a></li>
         <li><a href="lut-blending.html">LUT blending</a></li>
+        <li><a href="local-exposure.html">Local exposure</a></li>
       </ul>
       <p class="nav-group">Reference</p>
       <ul>
@@ -61,18 +62,16 @@
       <p class="kicker">Effects</p>
       <h1>Film grain</h1>
 
-<p class="lead">Film grain is the fine, noisy texture you see in film footage.</p>
-
-<p>It comes from the tiny particles on film that react to light. In a game it adds texture to a clean, flat image and helps a scene feel filmed.</p>
-<p>HLSLens makes the grain on the GPU, so you don't need any textures. It changes at film speed (24 times per second by default), no matter how fast your game runs. You can also use your own grain texture instead.</p>
+<p>Film grain is the fine, noisy texture in film footage. It comes from the tiny light-sensitive particles in the film. In a game it breaks up a clean, flat image and makes a scene feel like it was filmed.</p>
+<p>HLSLens makes the grain on the GPU, so you don't need a texture. It changes at film speed, 24 times a second by default, no matter how fast your game runs. If you'd rather use a scan of real film, you can do that too.</p>
 <div class="glance">
 <dl>
 <dt>Where to find it</dt>
-<dd>The Film Grain category on the volume</dd>
+<dd>Film Grain on the volume, split into Grain, Values and Texture</dd>
 <dt>Default</dt>
 <dd>Off. Raise Intensity above 0 to turn it on.</dd>
 <dt>Cost</dt>
-<dd>Very low. One texture lookup per pixel.</dd>
+<dd>Very low</dd>
 </dl>
 </div>
 <figure>
@@ -81,15 +80,9 @@
   <figcaption>Film grain on a dark scene, next to the Film Grain settings.</figcaption>
 </figure>
 <h2 id="how-it-works">How it works</h2>
-<p>The grain is added before the tonemapper, together with bloom and halation. That has a few effects:</p>
-<ul>
-<li><strong>Black stays black.</strong> Grain never lifts the dark areas.</li>
-<li><strong>The tonemapper shapes the grain afterward</strong>, so it is squeezed in the highlights, like on a film print.</li>
-<li><strong>It sits on top of the bloom and halation glow.</strong></li>
-<li><strong>The grain stays the same size</strong> at 1080p and 4K.</li>
-</ul>
-<p>The grain pattern is made once and then only moved around, so it is cheap. Only a change to <strong>Seed</strong>, <strong>Grain Size</strong>, <strong>Blue Grain Size</strong> or <strong>Shape</strong> builds a new one. Everything else can be animated freely.</p>
-<h2 id="grain-settings">Grain settings</h2>
+<p>The grain is added before the tonemapper, together with bloom and halation, and that has a few nice side effects. Black stays black, the grain never lifts the dark areas. The tonemapper squeezes the grain in the highlights afterward, like on a film print. It also sits on top of the bloom and halation glow instead of under it. And it stays the same size at 1080p and at 4K.</p>
+<p>The grain pattern is built once and then only moved around, which is why it's so cheap. Only changing Seed, Grain Size, Blue Grain Size or Shape builds a new one, so everything else is safe to animate.</p>
+<h2 id="grain">Grain</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -102,31 +95,31 @@
 <tbody>
 <tr>
 <td>Intensity</td>
-<td>The overall strength. <code>0</code> turns the grain off.</td>
+<td>Overall strength. <code>0</code> turns the grain off.</td>
 <td>0</td>
 <td>0 to 0.5</td>
 </tr>
 <tr>
 <td>Grain Size</td>
-<td>The size of the grain in pixels. It scales with the resolution. <code>0</code> is single-pixel noise.</td>
+<td>Size of the grain in pixels. Scales with the resolution. <code>0</code> is single-pixel noise.</td>
 <td>1.5</td>
 <td>0 to 6</td>
 </tr>
 <tr>
 <td>Color Amount</td>
-<td><code>0</code> gives the same grain on all channels, so it looks black and white. <code>1</code> gives each channel its own grain. The strength stays the same.</td>
+<td><code>0</code> puts the same grain on every channel, so it looks black and white. <code>1</code> gives each channel its own grain. The strength stays the same either way.</td>
 <td>0.5</td>
 <td>0 to 1</td>
 </tr>
 <tr>
 <td>Blue Grain Size</td>
-<td>The size of the blue grain compared to Grain Size. Real film has different grain sizes per color. Needs Color Amount above 0.1.</td>
+<td>Size of the blue grain compared to Grain Size. Real film has different grain sizes per color. Needs Color Amount above 0.</td>
 <td>1.25</td>
 <td>0.5 to 4</td>
 </tr>
 <tr>
 <td>Shape</td>
-<td><code>1</code> is normal grain. Above <code>1</code> gives sparse, spiky grain. Below <code>1</code> gives flatter grain. The strength stays the same.</td>
+<td><code>1</code> is normal grain. Above <code>1</code> gives sparse, spiky grain, below <code>1</code> flatter grain. The strength stays the same.</td>
 <td>1.0</td>
 <td>0.5 to 2</td>
 </tr>
@@ -152,7 +145,7 @@
 </table></div>
 <aside class="callout tip">
 <p class="callout-title">Tip</p>
-<p>Lower the <strong>Frame Rate</strong> for a choppier, more vintage look. The grain runs at this rate no matter what your game's FPS is, and it keeps moving when the game is paused.</p>
+<p>Lower the Frame Rate for a choppier, more vintage look. The grain runs at this rate whatever your game's FPS is, and it keeps moving when the game is paused.</p>
 </aside>
 <div class="grid">
 <figure>
@@ -176,8 +169,8 @@
   <figcaption>Shape 2</figcaption>
 </figure>
 </div>
-<h2 id="tonal-response">Tonal response</h2>
-<p>Grain doesn't have to be equally strong everywhere. You can set it separately for the dark, middle and bright parts of the image.</p>
+<h2 id="values-shadows-midtones-and-highlights">Values: shadows, midtones and highlights</h2>
+<p>The grain doesn't have to be equally strong everywhere. Real film grain shows most in the shadows and midtones, and the defaults follow that.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -189,42 +182,56 @@
 </thead>
 <tbody>
 <tr>
-<td>Intensity Shadows, Midtones, Highlights</td>
-<td>Multiplies the grain strength in the dark, middle and bright areas.</td>
-<td>—</td>
+<td>Grain Intensity Shadows</td>
+<td>Grain strength in the dark areas.</td>
+<td>1.2</td>
+<td>0 to 2</td>
+</tr>
+<tr>
+<td>Grain Intensity Midtones</td>
+<td>Grain strength in the middle tones.</td>
+<td>1.0</td>
+<td>0 to 2</td>
+</tr>
+<tr>
+<td>Grain Intensity Highlights</td>
+<td>Grain strength in the bright areas.</td>
+<td>0.5</td>
 <td>0 to 2</td>
 </tr>
 <tr>
 <td>Shadows Split (EV)</td>
-<td>Where the shadows turn into midtones, in stops relative to mid grey.</td>
+<td>Where shadows turn into midtones, in stops from mid grey.</td>
 <td>−2</td>
 <td>−6 to 2</td>
 </tr>
 <tr>
 <td>Highlights Split (EV)</td>
-<td>Where the midtones turn into highlights, in stops relative to mid grey.</td>
+<td>Where midtones turn into highlights, in stops from mid grey.</td>
 <td>2</td>
 <td>−2 to 6</td>
 </tr>
 </tbody>
 </table></div>
+<p>So by default anything more than two stops darker than mid grey counts as shadow, and anything more than two stops brighter counts as highlight.</p>
 <aside class="callout tip">
 <p class="callout-title">Tip</p>
-<p>Keep <strong>Highlights</strong> lower than <strong>Shadows</strong> and <strong>Midtones</strong>. Strong grain in bright areas can look a bit strange.</p>
+<p>Keep Highlights lower than Shadows and Midtones. Strong grain in bright areas tends to look a bit weird.</p>
 </aside>
-<h2 id="texture-mode">Texture mode</h2>
-<p>Set a <strong>Grain Texture</strong> to use your own grain instead, for example a scan of real film. Grain Size, Blue Grain Size and Shape are ignored then. Frame Rate, Seed, Tint, the tonal settings and Color Amount still work.</p>
-<p><strong>Texture Scale</strong> sets how many pixels one texel covers. <code>1</code> is 1:1. Other values filter the texture and lower the grain contrast a little. A texture does not scale with the resolution, so a scan that looks right at 1080p will look finer at 4K.</p>
-<p>Your texture needs to be:</p>
+<h2 id="texture">Texture</h2>
+<p>Set a <strong>Grain Texture</strong> to use your own grain, for example a scan of real film. Grain Size, Blue Grain Size and Shape are ignored then. Frame Rate, Seed, Tint, Color Amount and the Values settings still work.</p>
+<p><strong>Texture Scale</strong> (default 1) sets how many screen pixels one texel covers. At 1 it's one to one. Other values filter the texture, which lowers the grain contrast a little. A texture doesn't scale with resolution, so a scan that looks right at 1080p looks finer at 4K.</p>
+<p>The texture needs to be:</p>
 <ul>
-<li><strong>RGB.</strong> The green channel is also used as the black and white grain.</li>
-<li><strong>sRGB off, no mips and no compression.</strong> Compression adds blocky artifacts to the grain.</li>
-<li><strong>Centered on mid grey.</strong> A value of 0.5 means no grain. Darker values make the image darker and brighter values make it brighter.</li>
-<li><strong>Seamless</strong>, because it is tiled.</li>
+<li>RGB. The green channel doubles as the black and white grain.</li>
+<li>sRGB off, no mips and no compression. Compression adds blocky artifacts.</li>
+<li>Centered on mid grey. 0.5 means no change, darker values darken the image and brighter values brighten it.</li>
+<li>Seamless, because it's tiled across the screen.</li>
 </ul>
+<p>Virtual textures don't work with post-processing, the volume warns you if you pick one.</p>
 <aside class="callout note">
 <p class="callout-title">Note</p>
-<p>In texture mode, <strong>Color Amount</strong> can make the grain a bit stronger (up to about 1.4× on the green channel). Check the look again after you change it.</p>
+<p>With a texture, Color Amount can make the grain a bit stronger, up to about 1.4× on the green channel. Check the look again after changing it.</p>
 </aside>
 
       <nav class="pager" aria-label="Previous and next page">
