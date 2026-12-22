@@ -1,6 +1,6 @@
 /* HLSLens documentation
 
-   Purple and black, with the orange of the goggles.
+   Purple and black, with a warm orange.
    Orange is for the brand and the sliders, purple is for the header and
    links, red only for things that break a scene. */
 
@@ -89,6 +89,8 @@ a:hover { text-decoration-thickness: 2px; }
   color: #f4f1ea;
   text-decoration: none;
 }
+
+.brand img { border-radius: 8px; }
 
 .wordmark {
   font-size: 1.25rem;

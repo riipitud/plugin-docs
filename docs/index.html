@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HLSLens · Lens flares, bloom and tonemapping for Unreal Engine 5</title>
   <meta name="description" content="HLSLens is a post-processing plugin for Unreal Engine 5: lens flares, bloom, halation, film grain and tonemapping.">
-  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon.png" sizes="any">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
   <link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=3">
   <!-- The styles for this page are in the page itself, so it can never load without them. -->
@@ -39,7 +38,7 @@
     .top { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; }
     .top a { color: var(--text); text-decoration: none; }
     .top a:hover { text-decoration: underline; }
-    .top img { display: block; }
+    .top img { display: block; border-radius: 10px; }
     .top nav { display: flex; gap: 26px; }
 
     /* 12 columns. The second picture covers the lower left corner of the main one */
@@ -72,18 +71,20 @@
     .setup li::before { content: counter(step); position: absolute; left: 0; color: var(--accent); font-weight: 600; }
     .setup p { margin: 0; padding-left: 34px; color: var(--muted); }
 
-    .more { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; align-items: center; margin-top: 88px; margin-bottom: 72px; }
-    .more .included { grid-column: 1 / 7; }
-    .more figure { grid-column: 8 / 13; margin: 0; }
-    .more .included p { font-size: 1.12rem; line-height: 1.6; }
-    .more figure img { display: block; width: 100%; height: auto; border-radius: 0; }
+    .more { margin-top: 88px; margin-bottom: 72px; }
+    .more h2 { margin: 0 0 18px; }
+    .more img { display: block; width: 100%; height: auto; border-radius: 0; }
+    .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 20px 0 80px; }
+    .notes p { margin: 0; }
+    .included { max-width: 44em; font-size: 1.12rem; line-height: 1.6; }
 
     @media (max-width: 900px) {
       .intro { --x: 50%; --y: 380px; }
       .top, .layout-front, .more { padding-left: 16px; padding-right: 16px; }
       .top { padding-top: 14px; }
       .top nav { gap: 16px; }
-      .layout-front, .more { display: block; }
+      .layout-front { display: block; }
+      .notes { grid-template-columns: 1fr; gap: 16px; margin-bottom: 56px; }
       .layout-front { padding-top: 34px; }
       .words { padding: 0; }
       .words p { max-width: none; }
@@ -92,7 +93,6 @@
       .fox-2 { left: 8%; }
       .setup { padding: 34px 0 0; }
       .more { margin-top: 64px; }
-      .more figure { margin-top: 36px; }
     }
   </style>
 </head>
@@ -110,7 +110,7 @@
     </svg>
 
     <header class="top">
-      <a href="index.html"><img src="assets/brand/goggles.svg" alt="HLSLens" width="65" height="30"></a>
+      <a href="index.html"><img src="assets/brand/logo.webp" alt="HLSLens" width="48" height="48"></a>
       <nav aria-label="Main">
         <a href="overview.html">Docs</a>
         <a href="performance.html">Performance</a>
@@ -148,16 +148,20 @@
   </div>
 
   <main class="more">
+    <h2>In the editor</h2>
+    <a href="assets/pictures/front-editor.webp"><img src="assets/pictures/front-editor.webp" alt="The Unreal Editor with HLSLens. The tonemapper debug view is drawn over the scene on the left. On the right are a lens flare profile and, under it, the Details panel of the volume." width="2000" height="951" loading="lazy"></a>
+    <div class="notes">
+      <p><strong>Debug view</strong>, on the left. <code>r.HLSLens.Tonemapper.Debug 1</code> draws the tonemapper curve over your scene. This curve is broken, and the red lines say which values to fix.</p>
+      <p><strong>Lens flare profile</strong>, top right. Every lens flare look is a data asset. Start from one of the preset buttons and change it from there.</p>
+      <p><strong>Details panel</strong>, bottom right. The volume works just like the engine's own Post Process Volume: tick a setting, then change it.</p>
+    </div>
+
+    <h2>What's in it</h2>
     <div class="included">
-      <h2>What's in it</h2>
       <p><a href="lens-flares.html">Lens flares</a> with seven presets, <a href="bloom.html">bloom</a>, <a href="halation.html">halation</a>, <a href="chromatic-aberration.html">chromatic aberration</a>, <a href="film-grain.html">film grain</a>, <a href="lens-distortion.html">lens distortion</a> and a <a href="vignette.html">vignette</a> that can also show where damage came from.</p>
       <p>For color there is a second <a href="tonemapper.html">tonemapper</a> next to ACES, and <a href="lut-blending.html">LUT blending</a> by time of day or by distance.</p>
       <p>Questions or bugs: <a href="mailto:riipitud@gmail.com">riipitud@gmail.com</a></p>
     </div>
-    <figure>
-      <img src="assets/pictures/front-debug.webp" alt="The tonemapper debug overlay. It says Broken curve and explains that ToeEnd is above ShoulderStart." width="656" height="387" loading="lazy">
-      <figcaption>If you break the tonemapper curve, <code>r.HLSLens.Tonemapper.Debug 1</code> tells you which value to change.</figcaption>
-    </figure>
   </main>
 
   <footer class="site-footer">
