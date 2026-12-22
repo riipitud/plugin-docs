@@ -1,0 +1,132 @@
+/* The title page. Always dark, it continues the hill in the scene. */
+
+.title-page { --bg: #0c1d1c; --text: #f3efe6; --muted: #a9b8b4; --rule: #28403e; --link: #f6b777; --accent: #f0a355; color-scheme: dark; }
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 1200px;
+  overflow: hidden;
+  background: #0c1d1c url(assets/brand/scene.webp) center bottom / cover no-repeat;
+}
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s; }
+.hero.is-running canvas { opacity: 1; }
+.hero.no-webgl canvas, .hero.no-webgl .switches { display: none; }
+
+.hero-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+}
+.hero-nav .brand { height: auto; }
+.hero-nav nav { display: flex; gap: 28px; }
+.hero-nav nav a { color: #fff4e0; text-decoration: none; font-weight: 500; }
+.hero-nav nav a:hover { text-decoration: underline; }
+
+.hero-text { position: relative; padding: 2.5vh 24px 0; text-align: center; color: #fff4e0; }
+.hero-text h1 {
+  margin: 0;
+  font-size: clamp(4.2rem, min(17vw, 27vh), 15rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+.hero-text h1 b { font-weight: 700; }
+.hero-text p { margin: 14px 0 22px; font-size: clamp(1.1rem, 2.2vw, 1.55rem); line-height: 1.3; text-wrap: balance; }
+
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 26px; }
+.hero-links a { color: #fff4e0; font-weight: 500; }
+.hero-links .get {
+  padding: 11px 22px 12px;
+  border: 3px solid #1a1817;
+  border-radius: 14px 11px 15px 10px;       /* a bit uneven, like the drawings */
+  background: #fff4e0;
+  color: #1a1817;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero-links .get:hover { background: #f6b777; }
+
+.switches {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 22px;
+  margin-top: auto;
+  padding: 0 20px 18px;
+}
+.switches button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: #a9b8b4;
+  font: 500 0.98rem var(--font);
+  cursor: pointer;
+}
+.switches button[data-effect]::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 11px;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.switches button[aria-pressed="true"] { color: #fff4e0; }
+.switches button[aria-pressed="true"]::before { background: #f0a355; border-color: #fff4e0; }
+.switches button:hover { color: #fff; }
+.switches .plain { text-decoration: underline; text-underline-offset: 0.2em; }
+.title-page :focus-visible { outline: 3px solid #f0a355; outline-offset: 3px; }
+
+.real { max-width: 1240px; margin: 0 auto; padding: 90px 32px 0; }
+.title-page h2 { margin: 0 0 10px; font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 700; letter-spacing: -0.02em; }
+.real > p { max-width: 62ch; color: var(--muted); }
+.real .tabs { margin: 26px 0 10px; }
+.real .tab-list { margin-bottom: 14px; }
+.real figure img { width: 100%; aspect-ratio: 2000 / 1048; border-radius: 0; }
+.real .small { font-size: 0.85rem; }
+
+.next {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 54ch);
+  align-items: center;
+  gap: 60px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 100px 32px 90px;
+}
+
+.title-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px 30px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.title-footer p { margin: 0; }
+
+@media (max-width: 860px) {
+  .hero { min-height: 560px; }
+  .hero-nav { padding: 14px 18px; }
+  .hero-nav nav { gap: 18px; font-size: 0.95rem; }
+  .hero-text { padding-top: 6vh; }
+  .switches { gap: 0 18px; padding: 0 14px 10px; }
+  .switches button { font-size: 0.92rem; }
+  .real { padding: 60px 18px 0; }
+  .real .tab-list { flex-wrap: nowrap; overflow-x: auto; }
+  .real .tab-list label { white-space: nowrap; }
+  .next { grid-template-columns: 1fr; gap: 24px; padding: 60px 18px; }
+  .next img { max-width: 260px; }
+  .title-footer { padding: 0 18px 24px; }
+}
