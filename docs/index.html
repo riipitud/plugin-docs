@@ -8,14 +8,13 @@
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.png" sizes="any">
   <link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="title.css">
-  <noscript><style>.controls { display: none; }</style></noscript>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="home.css">
 </head>
-<body class="title-page">
+<body class="home">
 
-  <header class="hero-nav">
-    <a class="brand" href="index.html"><img src="assets/brand/goggles.svg" alt="HLSLens" width="65" height="30"></a>
+  <header class="top">
+    <a href="index.html"><img src="assets/brand/goggles.svg" alt="HLSLens" width="65" height="30"></a>
     <nav aria-label="Main">
       <a href="overview.html">Docs</a>
       <a href="performance.html">Performance</a>
@@ -23,68 +22,26 @@
     </nav>
   </header>
 
-  <div class="hero" data-light="warm">
-    <div class="screen">
-      <div class="pictures">
-        <picture class="on near" data-light="warm">
-          <source media="(max-width: 700px)" srcset="assets/title/neon-tall.webp">
-          <img src="assets/title/neon.webp" alt="Yellow neon signs glowing on a dark city street, with fine stars of light on the tubes and windows behind them.">
-        </picture>
-        <picture data-light="cool">
-          <source media="(max-width: 700px)" srcset="assets/title/corridor-tall.webp">
-          <img src="assets/title/corridor.webp" alt="An armored character in a corridor. Every lamp has a sharp star and a blue-green horizontal streak." loading="lazy">
-        </picture>
-        <picture data-light="warm">
-          <source media="(max-width: 700px)" srcset="assets/title/lantern-tall.webp">
-          <img src="assets/title/lantern.webp" alt="A lantern glowing over an orange wheat field, while the farm and sky behind it are black and white." loading="lazy">
-        </picture>
-        <picture data-light="city">
-          <source media="(max-width: 700px)" srcset="assets/title/city-tall.webp">
-          <img src="assets/title/city.webp" alt="A wooden tower at night full of lit windows, with red and blue color fringes around the neon signs." loading="lazy">
-        </picture>
-        <picture data-light="day">
-          <source media="(max-width: 700px)" srcset="assets/title/farm-tall.webp">
-          <img src="assets/title/farm.webp" alt="A stylized windmill and wheat field, with colored fringes on the clouds." loading="lazy">
-        </picture>
-      </div>
-      <canvas id="stripes" aria-hidden="true"></canvas>
-      <svg class="hill" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 63C60 58 95 60 150 49C240 36 300 39 390 27C450 20 520 24 585 25C680 28 720 36 800 43C870 49 925 60 1000 61V101H0Z"/></svg>
-      <div class="pilot" data-face="look" aria-hidden="true">
-        <img class="look" src="assets/title/pilot-look.webp" alt="">
-        <img class="blink" src="assets/title/pilot-blink.webp" alt="">
-        <img class="happy" src="assets/title/pilot-happy.webp" alt="">
-        <img class="wow" src="assets/title/pilot-wow.webp" alt="">
-        <img class="star" src="assets/title/star.webp" alt="">
-        <img class="streak" src="assets/title/streak.webp" alt="">
-      </div>
-      <div class="fox" data-face="look" aria-hidden="true">
-        <img class="look" src="assets/title/fox-look.webp" alt="">
-        <img class="blink" src="assets/title/fox-blink.webp" alt="">
-        <img class="happy" src="assets/title/fox-happy.webp" alt="">
-        <img class="wow" src="assets/title/fox-wow.webp" alt="">
-      </div>
-    </div>
-
-    <div class="hero-text">
-      <h1><b>HLSL</b>ens</h1>
+  <div class="intro">
+    <svg class="stripes" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0 0L100 0L96.6 25.9ZM0 0L86.6 50L70.7 70.7ZM0 0L50 86.6L25.9 96.6ZM0 0L0 100L-25.9 96.6ZM0 0L-50 86.6L-70.7 70.7ZM0 0L-86.6 50L-96.6 25.9ZM0 0L-100 0L-96.6 -25.9ZM0 0L-86.6 -50L-70.7 -70.7ZM0 0L-50 -86.6L-25.9 -96.6ZM0 0L-0 -100L25.9 -96.6ZM0 0L50 -86.6L70.7 -70.7ZM0 0L86.6 -50L96.6 -25.9Z"/></svg>
+    <div class="intro-inner">
       <div>
-        <p>Lens flares, bloom and tonemapping for Unreal&nbsp;Engine&nbsp;5</p>
-        <div class="hero-links">
-          <a class="get" href="https://www.fab.com/listings/c26661c8-1361-46d6-a72d-710aba5a2811">Get it on Fab</a>
-          <a href="quick-start.html">Read the quick start</a>
-        </div>
-        <p class="controls">
-          <button type="button" id="next">Next picture</button>
-          <button type="button" id="pause">Pause</button>
-        </p>
+        <h1><b>HLSL</b>ens</h1>
+        <p>Lens flares, bloom and tonemapping for Unreal&nbsp;Engine&nbsp;5.</p>
+        <p><a class="get" href="https://www.fab.com/listings/c26661c8-1361-46d6-a72d-710aba5a2811">Get it on Fab</a> <a href="quick-start.html">Quick start</a></p>
+      </div>
+      <div class="collage">
+        <img src="assets/collage/neon.webp" alt="Yellow neon signs glowing on a dark street" width="1120" height="630">
+        <img src="assets/collage/corridor.webp" alt="A character in a corridor with bright streaks on the lamps" width="1120" height="630">
+        <img src="assets/collage/lantern.webp" alt="A glowing lantern in front of a black and white farm" width="1120" height="630">
       </div>
     </div>
   </div>
 
   <main>
-    <section class="real">
-      <h2>Same corridor, seven lenses</h2>
-      <p>These are the lens flare presets that come with the plugin. Every picture on this page was captured in Unreal Engine 5 with HLSLens.</p>
+    <section class="presets">
+      <h2>Lens flare presets</h2>
+      <p>Seven presets come with the plugin. This is the same corridor with each of them.</p>
       <div class="tabs">
         <input type="radio" name="preset" id="p1" checked>
         <input type="radio" name="preset" id="p2">
@@ -112,25 +69,22 @@
           <figure><img src="assets/images/lens-flares/preset-star-filter.webp" alt="The same corridor with the Star Filter preset. The ceiling light has many fine rays." loading="lazy"></figure>
         </div>
       </div>
-      <p class="small">Characters and scenes not included.</p>
     </section>
 
-    <section class="next">
-      <img src="assets/brand/fox-right.webp" alt="" width="1262" height="868" loading="lazy">
+    <section class="where">
+      <img src="assets/brand/pilot.webp" alt="" width="300" height="277" loading="lazy">
       <div>
-        <h2>Where to go from here</h2>
-        <p><a href="installation.html">Install it</a>, then follow the <a href="quick-start.html">quick start</a>. It's three steps and the first one is adding a volume to your level.</p>
-        <p>If you want to know what it costs first, the <a href="performance.html">performance page</a> has the numbers for every effect. And if something looks wrong, it's probably in <a href="troubleshooting.html">troubleshooting</a>.</p>
-        <p>For anything else, write to <a href="mailto:riipitud@gmail.com">riipitud@gmail.com</a>.</p>
+        <h2>Where to start</h2>
+        <p><a href="installation.html">Install it</a>, then follow the <a href="quick-start.html">quick start</a>. If you want to know what it costs first, see <a href="performance.html">performance</a>.</p>
+        <p>Questions or bugs: <a href="mailto:riipitud@gmail.com">riipitud@gmail.com</a></p>
       </div>
     </section>
   </main>
 
-  <footer class="title-footer">
-    <p>HLSLens by Riipitud</p>
-    <p><a href="about.html">Contact and privacy</a></p>
+  <footer class="site-footer">
+    <p>HLSLens by Riipitud. All pictures were captured in Unreal Engine 5, characters and scenes are not included. <a href="about.html">Contact and privacy</a></p>
   </footer>
 
-  <script src="title.js" defer></script>
+  <script src="home.js" defer></script>
 </body>
 </html>

@@ -5,16 +5,16 @@ build step or third-party code. Everything lives in `docs/`:
 
 ```text
 docs/
-├── index.html          Title page with the animated scene
-├── title.css           Styling for the title page only
-├── title.js            The turning stripes and the characters (speeds are at the top)
+├── index.html          Front page
+├── home.css            Styling for the front page only
+├── home.js             Swaps the collage pictures (list and timing are at the top)
 ├── overview.html       First page of the documentation
 ├── *.html              One file per page (installation.html, bloom.html, ...)
 ├── style.css           All styling (colours are at the top)
 ├── figures.js          Before/after sliders
 └── assets/
-    ├── brand/          Goggles logo, favicon, fox
-    ├── title/          Pictures and characters on the title page
+    ├── brand/          Goggles logo, favicon, characters
+    ├── collage/        Pictures for the front page, 1120 x 630
     ├── fonts/          IBM Plex Sans and Mono (SIL Open Font License)
     ├── favicon.png
     ├── placeholder.svg
@@ -55,3 +55,8 @@ Put your image at that path inside `docs/` and change the `src`.
 `gallery.html` is still here but nothing links to it until its images are in. To bring it
 back, add it to the sidebar of every page, to `overview.html`, and to the Previous / Next
 links on `troubleshooting.html` and `about.html`.
+
+## After changing the CSS
+
+Browsers keep old copies of CSS files for a while. When you change `style.css`, raise the
+number in `style.css?v=2` on every page so visitors get the new one right away.
