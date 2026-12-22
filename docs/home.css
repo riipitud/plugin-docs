@@ -1,3 +1,6 @@
+/* index.html no longer uses this file. It stays for a while because browsers may still
+   have an older copy of the page that asks for it. */
+
 /* The front page */
 
 .home { --bg: #0f2f2e; --text: #f3efe6; --muted: #b4c4c0; --rule: #2a504d; --link: #f6b777; --accent: #f0a355; color-scheme: dark; }

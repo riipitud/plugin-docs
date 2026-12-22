@@ -1,3 +1,6 @@
+/* index.html no longer uses this file. It stays for a while because browsers may still
+   have an older copy of the page that asks for it. */
+
 // Swaps one picture in the collage every few seconds.
 
 var EVERY = 5000;

@@ -1,9 +1,8 @@
 /* HLSLens documentation
 
-   Teal and orange, like a film grade. The colours come from the characters
-   and the goggles: ink #1a1817, lens #c9854c, bandana #d4513a.
-   Orange is for the brand and the sliders, teal is for links,
-   red only for things that break a scene. */
+   Purple and black, with the orange of the goggles.
+   Orange is for the brand and the sliders, purple is for the header and
+   links, red only for things that break a scene. */
 
 @font-face { font-family: "Plex Sans"; src: url(assets/fonts/plex-sans.woff2) format("woff2"); font-weight: 100 700; font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -15,18 +14,18 @@
 :root {
   color-scheme: light dark;
 
-  --ink: #0c1d1c;             /* header, image frames */
+  --ink: #21183f;             /* header, image frames */
   --gold: #f0a355;            /* slider handles, on dark only */
   --cream: #fff4e0;
 
   --bg: #ffffff;
-  --surface: #f0f3f2;
-  --surface-2: #e4eae8;
+  --surface: #f2f1f6;
+  --surface-2: #e7e4ef;
   --text: #1a1817;
-  --muted: #59605e;
-  --rule: #d9dfdd;
+  --muted: #605b6b;
+  --rule: #dedae6;
   --accent: #d07a35;
-  --link: #0b635c;
+  --link: #5b3fb8;
   --warn: #a5301c;
   --warn-bg: #fbeae6;
 
@@ -36,14 +35,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #161817;
-    --surface: #212524;
-    --surface-2: #2b302f;
+    --bg: #141319;
+    --surface: #211f29;
+    --surface-2: #2c2936;
     --text: #e8eae8;
-    --muted: #a0a8a5;
-    --rule: #333938;
+    --muted: #a8a2b5;
+    --rule: #35313f;
     --accent: #e08f4b;
-    --link: #74c9bd;
+    --link: #b7a4f5;
     --warn: #f39b86;
     --warn-bg: #351c17;
   }
@@ -71,7 +70,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--ink);
+  background: linear-gradient(#31235f, #21183f);
     padding: 0 24px;
 }
 
