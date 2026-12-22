@@ -7,14 +7,14 @@ build step or third-party code. Everything lives in `docs/`:
 docs/
 ├── index.html          Title page with the animated scene
 ├── title.css           Styling for the title page only
-├── title.js            The animated scene (speed, rays and effects are at the top)
-├── title-art.js        The characters, embedded for the scene
+├── title.js            The turning stripes and the characters (speeds are at the top)
 ├── overview.html       First page of the documentation
 ├── *.html              One file per page (installation.html, bloom.html, ...)
 ├── style.css           All styling (colours are at the top)
 ├── figures.js          Before/after sliders
 └── assets/
-    ├── brand/          Goggles logo, favicon, fox, still image of the scene
+    ├── brand/          Goggles logo, favicon, fox
+    ├── title/          Pictures and characters on the title page
     ├── fonts/          IBM Plex Sans and Mono (SIL Open Font License)
     ├── favicon.png
     ├── placeholder.svg

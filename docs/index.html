@@ -10,46 +10,81 @@
   <link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="title.css">
-  <noscript><style>.switches { display: none; }</style></noscript>
+  <noscript><style>.controls { display: none; }</style></noscript>
 </head>
 <body class="title-page">
 
-  <div class="hero">
-    <canvas id="scene" role="img" aria-label="A drawing of a sunrise with a turning sunburst. A round white character with goggles and a red bandana and a fox stand on a hill and watch the sun."></canvas>
+  <header class="hero-nav">
+    <a class="brand" href="index.html"><img src="assets/brand/goggles.svg" alt="HLSLens" width="65" height="30"></a>
+    <nav aria-label="Main">
+      <a href="overview.html">Docs</a>
+      <a href="performance.html">Performance</a>
+      <a href="about.html">Contact</a>
+    </nav>
+  </header>
 
-    <header class="hero-nav">
-      <a class="brand" href="index.html"><img src="assets/brand/goggles.svg" alt="HLSLens" width="65" height="30"></a>
-      <nav aria-label="Main">
-        <a href="overview.html">Docs</a>
-        <a href="performance.html">Performance</a>
-        <a href="about.html">Contact</a>
-      </nav>
-    </header>
-
-    <div class="hero-text">
-      <h1><b>HLSL</b>ens</h1>
-      <p>Lens flares, bloom and tonemapping for Unreal Engine 5</p>
-      <div class="hero-links">
-        <a class="get" href="https://www.fab.com/listings/c26661c8-1361-46d6-a72d-710aba5a2811">Get it on Fab</a>
-        <a href="quick-start.html">Read the quick start</a>
+  <div class="hero" data-light="warm">
+    <div class="screen">
+      <div class="pictures">
+        <picture class="on near" data-light="warm">
+          <source media="(max-width: 700px)" srcset="assets/title/neon-tall.webp">
+          <img src="assets/title/neon.webp" alt="Yellow neon signs glowing on a dark city street, with fine stars of light on the tubes and windows behind them.">
+        </picture>
+        <picture data-light="cool">
+          <source media="(max-width: 700px)" srcset="assets/title/corridor-tall.webp">
+          <img src="assets/title/corridor.webp" alt="An armored character in a corridor. Every lamp has a sharp star and a blue-green horizontal streak." loading="lazy">
+        </picture>
+        <picture data-light="warm">
+          <source media="(max-width: 700px)" srcset="assets/title/lantern-tall.webp">
+          <img src="assets/title/lantern.webp" alt="A lantern glowing over an orange wheat field, while the farm and sky behind it are black and white." loading="lazy">
+        </picture>
+        <picture data-light="city">
+          <source media="(max-width: 700px)" srcset="assets/title/city-tall.webp">
+          <img src="assets/title/city.webp" alt="A wooden tower at night full of lit windows, with red and blue color fringes around the neon signs." loading="lazy">
+        </picture>
+        <picture data-light="day">
+          <source media="(max-width: 700px)" srcset="assets/title/farm-tall.webp">
+          <img src="assets/title/farm.webp" alt="A stylized windmill and wheat field, with colored fringes on the clouds." loading="lazy">
+        </picture>
+      </div>
+      <canvas id="stripes" aria-hidden="true"></canvas>
+      <svg class="hill" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 63C60 58 95 60 150 49C240 36 300 39 390 27C450 20 520 24 585 25C680 28 720 36 800 43C870 49 925 60 1000 61V101H0Z"/></svg>
+      <div class="pilot" data-face="look" aria-hidden="true">
+        <img class="look" src="assets/title/pilot-look.webp" alt="">
+        <img class="blink" src="assets/title/pilot-blink.webp" alt="">
+        <img class="happy" src="assets/title/pilot-happy.webp" alt="">
+        <img class="wow" src="assets/title/pilot-wow.webp" alt="">
+        <img class="star" src="assets/title/star.webp" alt="">
+        <img class="streak" src="assets/title/streak.webp" alt="">
+      </div>
+      <div class="fox" data-face="look" aria-hidden="true">
+        <img class="look" src="assets/title/fox-look.webp" alt="">
+        <img class="blink" src="assets/title/fox-blink.webp" alt="">
+        <img class="happy" src="assets/title/fox-happy.webp" alt="">
+        <img class="wow" src="assets/title/fox-wow.webp" alt="">
       </div>
     </div>
 
-    <div class="switches" role="group" aria-label="Effects in the scene above">
-      <button type="button" data-effect="bloom" aria-pressed="false">Bloom</button>
-      <button type="button" data-effect="flares" aria-pressed="false">Lens flares</button>
-      <button type="button" data-effect="halation" aria-pressed="false">Halation</button>
-      <button type="button" data-effect="fringe" aria-pressed="false">Chromatic aberration</button>
-      <button type="button" data-effect="grain" aria-pressed="false">Film grain</button>
-      <button type="button" data-effect="vignette" aria-pressed="false">Vignette</button>
-      <button type="button" id="pause" class="plain">Pause</button>
+    <div class="hero-text">
+      <h1><b>HLSL</b>ens</h1>
+      <div>
+        <p>Lens flares, bloom and tonemapping for Unreal&nbsp;Engine&nbsp;5</p>
+        <div class="hero-links">
+          <a class="get" href="https://www.fab.com/listings/c26661c8-1361-46d6-a72d-710aba5a2811">Get it on Fab</a>
+          <a href="quick-start.html">Read the quick start</a>
+        </div>
+        <p class="controls">
+          <button type="button" id="next">Next picture</button>
+          <button type="button" id="pause">Pause</button>
+        </p>
+      </div>
     </div>
   </div>
 
   <main>
     <section class="real">
-      <h2>This is the real one</h2>
-      <p>The scene above is drawn in your browser and only imitates the effects. These are captures from Unreal Engine 5, with the seven lens presets that come with the plugin.</p>
+      <h2>Same corridor, seven lenses</h2>
+      <p>These are the lens flare presets that come with the plugin. Every picture on this page was captured in Unreal Engine 5 with HLSLens.</p>
       <div class="tabs">
         <input type="radio" name="preset" id="p1" checked>
         <input type="radio" name="preset" id="p2">
@@ -77,7 +112,7 @@
           <figure><img src="assets/images/lens-flares/preset-star-filter.webp" alt="The same corridor with the Star Filter preset. The ceiling light has many fine rays." loading="lazy"></figure>
         </div>
       </div>
-      <p class="small">Character and scene not included.</p>
+      <p class="small">Characters and scenes not included.</p>
     </section>
 
     <section class="next">
@@ -96,7 +131,6 @@
     <p><a href="about.html">Contact and privacy</a></p>
   </footer>
 
-  <script src="title-art.js" defer></script>
   <script src="title.js" defer></script>
 </body>
 </html>
