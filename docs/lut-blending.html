@@ -55,6 +55,7 @@
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
         <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
@@ -62,9 +63,9 @@
       <p class="kicker">Color</p>
       <h1>LUT blending</h1>
 
-<p>LUT blending lets one volume hold two complete color grades and blend between them. It's not just two LUT textures: each grade has the full set of color correction settings too, so you can, for example, give the shadows a warmer tint close to the camera and a colder one in the distance.</p>
+<p>LUT blending lets one volume hold two complete color grades and blend between them. It's not blending only two LUT textures, each grade has all of the color correction settings as well. So you can, for example, give the shadows a warmer tint close to the camera and a colder one in the distance.</p>
 <p>The two grades are <strong>ChannelA</strong> and <strong>ChannelB</strong> in the Color Correction category. ChannelA is always there. ChannelB appears once you pick a blend mode that uses it.</p>
-<p>The blending is cached heavily, so on average the LUT pass runs less often than in the engine's own post-processing.</p>
+<p>The blending is cached heavily, so on average the LUT pass runs less often than in the engine's own post-processing. This saves some performance.</p>
 <h2 id="blend-modes">Blend modes</h2>
 <p>Set <strong>Blend Mode</strong> in the LUT category. Only one mode can be active at a time.</p>
 <div class="table-wrap"><table>
@@ -77,7 +78,7 @@
 <tbody>
 <tr>
 <td>Uniform (Screen-Wide)</td>
-<td>The default. No blending, only ChannelA is used, the same as a normal volume.</td>
+<td>The default. Only ChannelA is used, it works the same as the engine's post-processing volume.</td>
 </tr>
 <tr>
 <td>Depth-Based (Near to Far)</td>
@@ -93,7 +94,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Blend Sharpness</strong> (default 1, range 0.1 to 10) appears for Depth-Based and Custom Mask. It controls the shape of the transition: higher values give a harder edge between the two grades.</p>
+<p><strong>Blend Sharpness</strong> (default 1, range 0.1 to 10) appears for Depth-Based and Custom Mask. It controls the transition. Higher values give a harder edge between the two grades.</p>
 <h2 id="depth-based-blending">Depth-based blending</h2>
 <p>Everything closer than <strong>Blend Distance Start</strong> uses ChannelA, everything beyond <strong>Blend Distance End</strong> uses ChannelB, and the space between is a smooth blend. You'll find these in the <strong>Depth Blend</strong> group.</p>
 <div class="table-wrap"><table>
@@ -123,44 +124,29 @@
 </tbody>
 </table></div>
 <figure>
-  <!-- Replace with: assets/images/lut-blending/depth-desaturate.png -->
-  <img src="assets/placeholder.svg" alt="Depth-based blending desaturating the background">
+  <img src="assets/images/lut-blending/depth-desaturate.webp" alt="A stylized farm where the lantern, wheat and fence in the foreground keep their warm colors while the barn, house and sky in the distance are grey." loading="lazy">
   <figcaption>The background is desaturated while the foreground keeps its colors.</figcaption>
 </figure>
-<p>It's also an easy way to make distant fog, with a LUT, with the color correction settings, or both.</p>
+<p>It's also an easy way to make distant fog. You can use a LUT for that or the color correction settings. I used both in the example.</p>
 <figure>
-  <!-- Replace with: assets/images/lut-blending/depth-fog-night.png -->
-  <img src="assets/placeholder.svg" alt="Distant fog made with depth-based blending">
+  <img src="assets/images/lut-blending/depth-fog.webp" alt="A narrow alley with string lights. The walls nearby keep their color, while the courtyard at the end fades into blue fog." loading="lazy">
   <figcaption>Distant fog made with depth-based blending.</figcaption>
 </figure>
-<figure>
-  <!-- Replace with: assets/images/lut-blending/depth-fog-day.png -->
-  <img src="assets/placeholder.svg" alt="Stylized dark blue fog during the day">
-  <figcaption>The same idea during the day. I wanted the fog to stay stylized and dark blue, and you can see how completely the colors change with distance.</figcaption>
-</figure>
 <h2 id="custom-mask-blending">Custom mask blending</h2>
-<p>Add a grayscale texture as the <strong>Custom Blend Mask</strong>. Black shows ChannelA, white shows ChannelB, and grey mixes them. The texture is stretched to fill the screen whatever its size or aspect ratio.</p>
-<p>This is really useful for weapon scopes. You can tint, desaturate or darken what's seen through the scope, or everything around it.</p>
-<div class="grid">
-<figure>
-  <!-- Replace with: assets/images/lut-blending/scope-1.png -->
-  <img src="assets/placeholder.svg" alt="Desaturated scene with a normal-color scope view">
-  <figcaption>The scene is desaturated, the scope shows normal colors.</figcaption>
-</figure>
-<figure>
-  <!-- Replace with: assets/images/lut-blending/scope-2.png -->
-  <img src="assets/placeholder.svg" alt="Saturated, darkened scene with a desaturated scope view">
-  <figcaption>The scene is saturated and darker, the scope is desaturated.</figcaption>
-</figure>
-</div>
-<aside class="callout warning">
-<p class="callout-title">Moving scopes</p>
-<p>The mask is fixed to the screen, so it has to match where the scope actually is. If the scope moves, drive the mask from a render target, or only show the effect when the weapon is fairly still.</p>
+<p>Add a grayscale texture as the <strong>Custom Blend Mask</strong>. Black shows ChannelA, white shows ChannelB and grey mixes them. The texture is stretched to fill the screen whatever its size or aspect ratio.</p>
+<aside class="callout note">
+<p class="callout-title">Weapon scopes: a possible future use</p>
+<p>One idea for custom masks is a weapon scope: tint, desaturate or darken what's seen through the scope, or everything around it. The image below shows what that can look like.</p>
+<p>It isn't something you can rely on yet. The mask is fixed to the screen, so as soon as the scope moves, sways or the weapon bobs, the mask no longer lines up with it. Making this work well is on the roadmap as a possible future improvement, but there's no promise on when or how.</p>
 </aside>
+<figure>
+  <img src="assets/images/lut-blending/scope-example.webp" alt="Looking through a weapon scope in a brick courtyard. The scene around the scope is desaturated." loading="lazy">
+  <figcaption>An example of the scope idea. Not currently supported for moving scopes.</figcaption>
+</figure>
 <p>It works for UI too. Unreal can blur and tint the background of a widget, but it can't change the colors of the scene behind it. With a custom mask you can saturate or desaturate the scene behind a HUD element.</p>
-<p>Virtual textures don't work with post-processing, the volume warns you if you pick one as a mask.</p>
+<p>Virtual textures don't work with post-processing, you will get a warning if you use one.</p>
 <h2 id="time-of-day-blending">Time-of-Day blending</h2>
-<p>In this mode ChannelA is the day look and ChannelB the night look. You tell HLSLens what time it is, and it blends both the LUTs and the color correction settings for you. No need for two volumes with weights you change by hand.</p>
+<p>In this mode ChannelA is the day look and ChannelB the night look. You tell HLSLens what time it is and it blends the LUTs and the color correction settings for you. This way you don't need two volumes with weights that have to be changed by hand.</p>
 <h3 id="passing-in-the-time">Passing in the time</h3>
 <p>The time goes to the <strong>Post Process Settings Subsystem</strong>:</p>
 <ol>
@@ -201,12 +187,11 @@
 </table></div>
 <p>Values outside the range wrap around, so 25 hours is 1 AM.</p>
 <figure>
-  <!-- Replace with: assets/images/lut-blending/time-of-day-blueprint.png -->
-  <img src="assets/placeholder.svg" alt="Blueprint setup for Time-of-Day LUT blending">
+  <img src="assets/images/lut-blending/time-of-day-blueprint.webp" alt="A Blueprint graph: Event Tick calls Set Time Of Day Timecode on the Post Process Settings Subsystem, with a Current Time variable plugged into TC." loading="lazy">
   <figcaption>Setting up Time-of-Day LUT blending in a Blueprint.</figcaption>
 </figure>
 <h3 id="time-jumps">Time jumps</h3>
-<p>If the time jumps by more than 15 minutes, for example when the player sleeps or you skip time in a cutscene, the blend catches up smoothly in a fraction of a second instead of snapping. You can change that with <strong>Set Time Smoothing</strong>: the first value is how many seconds it takes to close half the gap (0.4 by default, 0 turns smoothing off), and the second is how big a jump in minutes counts. After a level load, or whenever you do want a hard cut, call <strong>Snap Time Of Day Normalized</strong> instead.</p>
+<p>If the time jumps by more than 15 minutes, for example when the player sleeps or you skip time in a cutscene, the blend catches up smoothly in a fraction of a second instead of snapping. You can change that with <strong>Set Time Smoothing</strong>: the first value is how many seconds it takes to close half the gap (0.4 by default, 0 turns smoothing off). The second value sets how big a jump in minutes counts. After a level load or whenever you do want a hard cut, call <strong>SnapTimeOfDayNormalized</strong> instead.</p>
 <h3 id="when-day-and-night-start">When day and night start</h3>
 <p>The <strong>Time of Day: Time thresholds</strong> group in the LUT category sets the transitions. Each threshold has hours and minutes (0 to 59).</p>
 <div class="table-wrap"><table>
@@ -243,9 +228,8 @@
 <p>So with the defaults it's fully night until 5:00, fully day from 6:00 to 18:00 and fully night again after 19:00. The blend in between eases in and out rather than moving at a constant speed.</p>
 <p>To see what the blend is doing, turn on the overlay with <code>r.HLSLens.TimeOfDay.Debug 1</code>. It shows the current time, how much of each LUT is used and a 24-hour timeline.</p>
 <figure>
-  <!-- Replace with: assets/images/lut-blending/time-of-day-debug.png -->
-  <img src="assets/placeholder.svg" alt="The Time-of-Day debug overlay">
-  <figcaption>Here the time is 5:16, with Night to Day set from 4:00 to 8:00. Because the blend eases in, the night LUT (LUT B) still has most of the weight at 76%.</figcaption>
+  <a href="assets/images/lut-blending/time-of-day-debug.webp"><img src="assets/images/lut-blending/time-of-day-debug.webp" alt="The Time-of-Day debug overlay over a mountain scene. It shows the time 07:39, LUT A (Day) 57% and LUT B (Night) 43%, and a 24-hour timeline." loading="lazy"></a>
+  <figcaption>Here the time is 7:39 and the day look is still blending in. The day LUT (LUT A) has 57% of the weight and the night LUT (LUT B) 43%.</figcaption>
 </figure>
 
       <nav class="pager" aria-label="Previous and next page">
@@ -254,5 +238,8 @@
       </nav>
     </main>
   </div>
+  <footer class="site-footer">
+    <p>HLSLens documentation by <strong>Riipitud</strong> · <a href="mailto:riipitud@gmail.com">riipitud@gmail.com</a> · <a href="https://www.fab.com/listings/c26661c8-1361-46d6-a72d-710aba5a2811">HLSLens on Fab</a> · <a href="about.html">About, contact and privacy</a></p>
+  </footer>
 </body>
 </html>

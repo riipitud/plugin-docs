@@ -59,6 +59,7 @@
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
         <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
@@ -66,14 +67,14 @@
       <p class="kicker">Color</p>
       <h1>Tonemapper</h1>
 
-<p>A tonemapper decides how the brightness of your scene ends up on a screen. Your lights can be thousands of times brighter than your shadows, but a screen can only show a small part of that range. The tonemapper squeezes it down, and how it does that has a big effect on the colors you see.</p>
-<p>HLSLens has two. <strong>ACES</strong> is the default and it's identical to the engine's own ACES tonemapper. <strong>Perceptual</strong> is my own tonemapper, built to keep colors closer to the ones you actually picked. With ACES, bright emissive lights tend to clip or drift in hue, and that's the main thing Perceptual was made to fix. To switch, set <strong>Tonemapper Mode</strong> to <strong>Perceptual</strong>. You'll find it in the LUT category of the volume.</p>
+<p>A tonemapper decides how the brightness of your scene ends up on a screen. Your lights can be thousands of times brighter than your shadows, but a screen can only show a small part of that range. The tonemapper squeezes it down, how it does that has a big effect on the colors you see.</p>
+<p>HLSLens has two. <strong>ACES</strong> is the default and it's identical to the engine's own ACES tonemapper. <strong>Perceptual</strong> is my own tonemapper, built to keep colors closer to the ones you actually picked. With ACES, bright emissive lights tend to clip or drift in hue and that's the main thing Perceptual was made to fix. To switch, set <strong>Tonemapper Mode</strong> to <strong>Perceptual</strong>. You'll find it in the LUT category of the volume.</p>
 <div class="glance">
 <dl>
 <dt>Where to find it</dt>
 <dd><strong>Tonemapper Mode</strong> in the LUT category. The Perceptual settings are in Color Correction → ChannelA → Perceptual Tonemapper.</dd>
 <dt>Perceptual cost</dt>
-<dd>Very low. Slightly more expensive than ACES.</dd>
+<dd>Very low. The same as ACES every frame.</dd>
 </dl>
 </div>
 <h2 id="aces-and-perceptual">ACES and Perceptual</h2>
@@ -117,45 +118,43 @@
 <h2 id="why-do-colors-look-different">Why do colors look different?</h2>
 <p>The first thing you'll notice after switching is that colors change. Emissive lights show it most, but they aren't the only ones.</p>
 <p>ACES works on the red, green and blue channels one at a time. When a bright, saturated color is squeezed, each channel is squeezed by a different amount, so the color drifts. Red lights turn orange or yellowish, and the brighter they are, the stronger it gets.</p>
-<p>The Perceptual tonemapper splits every color into three parts: how bright it is, how colorful it is and which hue it is. It only squeezes the brightness. The hue is left alone, so a red light stays red at any brightness. If a light gets too bright, it fades to white instead of changing color.</p>
-<p>Other colors look a little different too. The hue shift ACES adds is gone, and contrast and saturation now come from their own settings instead of one shared curve.</p>
+<p>The Perceptual tonemapper splits every color into three parts: 1) how bright it is, 2) how colorful it is and 3) which hue it is. It only squeezes the brightness. The hue is left alone, so a red light stays red at any brightness. If a light gets too bright, it fades to white instead of changing color.</p>
+<p>Other colors look a little different too. The hue shift ACES adds is gone, also contrast and saturation now come from their own settings instead of one shared curve.</p>
 <figure>
   <img src="assets/images/tonemapper-aces-vs-perceptual.webp" alt="The same room with the ACES and the Perceptual tonemapper. ACES pulls warm sunlight toward yellow, Perceptual keeps its hue.">
   <figcaption>The same scene and lights. ACES pulls warm sunlight toward yellow. Perceptual keeps its hue.</figcaption>
 </figure>
-<div class="grid">
-<figure>
-  <!-- Replace with: assets/images/tonemapper/aces-2.png -->
-  <img src="assets/placeholder.svg" alt="ACES tonemapper">
-  <figcaption>ACES tonemapper</figcaption>
+<figure class="compare">
+  <img data-label="ACES" src="assets/images/tonemapper/aces-2.webp" alt="The living room with the ACES tonemapper. The sunlit floor looks flatter and more orange.">
+  <img data-label="Perceptual" src="assets/images/tonemapper/perceptual-2.webp" alt="The same living room with the Perceptual tonemapper. The sunlit floor keeps more color and detail.">
+  <figcaption>Drag the slider to compare ACES (left) with Perceptual (right).</figcaption>
 </figure>
-<figure>
-  <!-- Replace with: assets/images/tonemapper/perceptual-2.png -->
-  <img src="assets/placeholder.svg" alt="Perceptual tonemapper">
-  <figcaption>Perceptual tonemapper</figcaption>
+<figure class="compare">
+  <img data-label="ACES" src="assets/images/tonemapper/aces-portrait.webp" alt="A character portrait in a tunnel with the ACES tonemapper.">
+  <img data-label="Perceptual" src="assets/images/tonemapper/perceptual-portrait.webp" alt="The same character portrait with the Perceptual tonemapper.">
+  <figcaption>Drag the slider to compare ACES (left) with Perceptual (right) on a character.</figcaption>
 </figure>
-</div>
 <aside class="callout tip">
 <p class="callout-title">Tip</p>
 <p>Emissive lights now show their true color, so you will most likely need to adjust the color of some lights in your scene after switching.</p>
 </aside>
 <h2 id="how-the-perceptual-tonemapper-works">How the Perceptual tonemapper works</h2>
-<p>You don't need any of this to use it, but it makes the settings easier to understand.</p>
+<p>You don't really need to know all of this, but it makes the settings easier to understand.</p>
 <div class="steps">
 <div>
-<p><span class="n"><b>01</b>Grade</span>
+<p><span class="n">Grade</span>
 The usual color grading runs first: white balance, saturation, contrast, gain and so on.</p>
 </div>
 <div>
-<p><span class="n"><b>02</b>Split</span>
+<p><span class="n">Split</span>
 The color is moved into OKLab, a color space made to match how people see color, and split into brightness, colorfulness and hue.</p>
 </div>
 <div>
-<p><span class="n"><b>03</b>Shape</span>
+<p><span class="n">Shape</span>
 Each part gets its own curve. The brightness curve is the contrast.</p>
 </div>
 <div>
-<p><span class="n"><b>04</b>Finish</span>
+<p><span class="n">Finish</span>
 Tints, the 12 color adjustments and the black and white points are applied. Colors that end up too strong are desaturated, not clipped.</p>
 </div>
 </div>
@@ -249,6 +248,10 @@ Tints, the 12 color adjustments and the black and white points are applied. Colo
 </tbody>
 </table></div>
 <p>If a combination of these makes the curve fold over on itself, the image can look broken. <code>r.HLSLens.Tonemapper.Debug 1</code> shows the curve and tells you which value to change, see <a href="console-variables.html#tonemapper-debug">Console variables</a>.</p>
+<figure>
+  <a href="assets/images/tonemapper/debug-broken-curve.webp"><img src="assets/images/tonemapper/debug-broken-curve.webp" alt="The tonemapper debug overlay showing a broken curve. The curve dips near the middle, and the errors say Shoulder Start 0.544 is too high and must be at most 0.366." loading="lazy"></a>
+  <figcaption>A broken curve. Shoulder Start is too high, so the curve dips around the middle, and the overlay says how far to lower it.</figcaption>
+</figure>
 <h3 id="color">Color</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -399,24 +402,17 @@ Tints, the 12 color adjustments and the black and white points are applied. Colo
 </tbody>
 </table></div>
 <p>Raise Highlight Shoulder Start (EV) and only very bright lights lose their color, so lights stay vivid longer. Lower it and hot lights turn white sooner.</p>
-<div class="grid">
-<figure>
-  <!-- Replace with: assets/images/tonemapper/shoulder-ev-0.png -->
-  <img src="assets/placeholder.svg" alt="Highlight Shoulder Start (EV) at 0.0">
-  <figcaption>Highlight Shoulder Start (EV) = 0.0</figcaption>
+<figure class="compare">
+  <img data-label="EV 0.0" src="assets/images/tonemapper/shoulder-ev-0.webp" alt="A glowing wall lamp with Highlight Shoulder Start (EV) at 0.0. The brightest parts of the glass fade toward white.">
+  <img data-label="EV 4.0" src="assets/images/tonemapper/shoulder-ev-4.webp" alt="The same wall lamp with Highlight Shoulder Start (EV) at 4.0. The glass keeps more of its orange color.">
+  <figcaption>Drag the slider to compare Highlight Shoulder Start (EV) 0.0 (left) with 4.0 (right).</figcaption>
 </figure>
-<figure>
-  <!-- Replace with: assets/images/tonemapper/shoulder-ev-4.png -->
-  <img src="assets/placeholder.svg" alt="Highlight Shoulder Start (EV) at 4.0">
-  <figcaption>Highlight Shoulder Start (EV) = 4.0</figcaption>
-</figure>
-</div>
 <aside class="callout note">
 <p class="callout-title">Note</p>
 <p><strong>Shoulder Start</strong> in the contrast curve is a different setting. It shapes the whole image. <strong>Highlight Shoulder Start (EV)</strong> only decides what counts as a very bright light.</p>
 </aside>
 <h2 id="selective-color-grading">Selective color grading</h2>
-<p>You can change the brightness, hue and saturation of each color in the scene on its own, across 12 color channels. Say you want the orange tones to lean a little red and be a touch darker without touching anything else. That's what these are for.</p>
+<p>You can change the brightness, hue and saturation of each color in the scene on its own, across 12 different color channels. For example if you want the orange tones to lean a little red and be a touch darker without changing the rest of the scene.</p>
 <p>Every color has the same three settings, named after the color, for example <strong>Orange Hue-Shift</strong>.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -445,18 +441,11 @@ Tints, the 12 color adjustments and the black and white points are applied. Colo
 </tbody>
 </table></div>
 <p>The 12 colors are Pink, Red, Orange, Yellow, Lime, Green, Aqua, Cyan, Light Blue, Blue, Violet and Magenta.</p>
-<div class="grid">
-<figure>
-  <!-- Replace with: assets/images/tonemapper/selective-default.png -->
-  <img src="assets/placeholder.svg" alt="The default Perceptual tonemapper look">
-  <figcaption>The default Perceptual tonemapper look</figcaption>
+<figure class="compare">
+  <img data-label="Default" src="assets/images/tonemapper/selective-default.webp" alt="A dark bar interior with warm orange wall lamps and a magenta patterned wall, with the default Perceptual tonemapper look.">
+  <img data-label="Desaturated" src="assets/images/tonemapper/selective-orange-desaturated.webp" alt="The same bar with orange desaturated. The lamps turn pale while the magenta wall keeps its color.">
+  <figcaption>Drag the slider to compare the default Perceptual look (left) with orange desaturated (right). The magenta wallpaper keeps its saturation. Only the orange decorations and the warm lights are desaturated.</figcaption>
 </figure>
-<figure>
-  <!-- Replace with: assets/images/tonemapper/selective-orange-desaturated.png -->
-  <img src="assets/placeholder.svg" alt="The same scene with orange desaturated">
-  <figcaption>The same scene with orange desaturated. The magenta wallpaper keeps its saturation. Only the orange decorations and the warm lights are desaturated.</figcaption>
-</figure>
-</div>
 <h2 id="hdr-displays">HDR displays</h2>
 <p>The Perceptual curve is made for normal SDR screens. On HDR displays the final tone curve is ACES.</p>
 <aside class="callout warning">
@@ -484,7 +473,7 @@ Tints, the 12 color adjustments and the black and white points are applied. Colo
 </details>
 <details>
 <summary>My scene looks different after switching. Is something broken?</summary>
-<p>No. Perceptual doesn't shift the hue of bright colors like ACES does, and contrast and saturation come from different settings. You'll probably need to adjust the color of a few lights. I'd also suggest looking at the Saturation Curve to get the saturation where you want it.</p>
+<p>No. Perceptual doesn't shift the hue of bright colors like ACES does, and contrast and saturation come from different settings. You'll probably need to adjust the color of a few lights. I'd also suggest looking at the Saturation Curve as the Perceptual tonemapper often likes to make the scene a bit more saturated or desaturated by default.</p>
 </details>
 <details>
 <summary>My bright red light looks dark red.</summary>
@@ -504,7 +493,7 @@ Tints, the 12 color adjustments and the black and white points are applied. Colo
 </details>
 <details>
 <summary>Does Perceptual cost more than ACES?</summary>
-<p>A little. See <a href="performance.html">Performance</a> for the benchmarks.</p>
+<p>Not every frame. In testing the tonemapper pass cost the same with both. The heavier math is done in the color grading LUT pass, which only runs when a color setting changes or volumes blend. See <a href="performance.html#the-lut-pass">Performance</a>.</p>
 </details>
 <details>
 <summary>The result looks wrong.</summary>
@@ -517,5 +506,9 @@ Tints, the 12 color adjustments and the black and white points are applied. Colo
       </nav>
     </main>
   </div>
+  <footer class="site-footer">
+    <p>HLSLens documentation by <strong>Riipitud</strong> · <a href="mailto:riipitud@gmail.com">riipitud@gmail.com</a> · <a href="https://www.fab.com/listings/c26661c8-1361-46d6-a72d-710aba5a2811">HLSLens on Fab</a> · <a href="about.html">About, contact and privacy</a></p>
+  </footer>
+<script src="figures.js" defer></script>
 </body>
 </html>
