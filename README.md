@@ -5,14 +5,14 @@ build step or third-party code. Everything lives in `docs/`:
 
 ```text
 docs/
-├── index.html          Front page. Its own styles and script are inside it
+├── index.html          Front page. Its own styles are inside it, there is no script
 ├── overview.html       First page of the documentation
 ├── *.html              One file per page (installation.html, bloom.html, ...)
 ├── style.css           All styling (colours are at the top)
 ├── figures.js          Before/after sliders
 └── assets/
     ├── brand/          Goggles logo, favicon, characters
-    ├── pictures/       Pictures for the front page, 1700 x 833, and a -small copy, 480 x 235
+    ├── pictures/       Pictures for the front page (the three front- files)
     ├── fonts/          IBM Plex Sans and Mono (SIL Open Font License)
     ├── favicon.png
     ├── placeholder.svg
@@ -61,4 +61,5 @@ number in `style.css?v=3` on every page so visitors get the new one right away.
 
 Don't delete or rename a CSS, JS or image file in the same upload that stops using it. GitHub
 Pages can serve the old page for a few minutes, and that page still needs the old files.
-`home.css`, `home.js` and `assets/collage/` are waiting to be deleted for that reason.
+`home.css`, `home.js`, `assets/collage/`, `assets/brand/pilot.webp` and the files in
+`assets/pictures/` that don't start with `front-` are waiting to be deleted for that reason.

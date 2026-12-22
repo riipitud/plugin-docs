@@ -12,95 +12,88 @@
   <!-- The styles for this page are in the page itself, so it can never load without them. -->
   <style>
     .home { --bg: #141319; --text: #f4f1f8; --muted: #b5aec6; --rule: #3a3154; --link: #f6b777; --accent: #f0a355; color-scheme: dark; }
+    .home code { background: #2a2539; color: var(--text); }
+    .home main { border: 0; }
+    .home :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-    .intro { position: relative; overflow: hidden; padding-bottom: 6px; background: radial-gradient(circle 75vmax at 50% 250px, #4a3690, #31235f 35%, #21183f 70%, #171520); }
+    .intro { --x: 62%; --y: 240px; position: relative; overflow: hidden; background: radial-gradient(circle 75vmax at var(--x) var(--y), #4a3690, #31235f 35%, #21183f 70%, #171520); }
 
     /* one drawing, turned by the browser. Bright in the middle, gone at the edge */
     .stripes {
       position: absolute;
-      top: 250px;
-      left: 50%;
-      width: 150vmax;
-      height: 150vmax;
-      margin: -75vmax 0 0 -75vmax;
+      top: var(--y);
+      left: var(--x);
+      width: 180vmax;
+      height: 180vmax;
+      margin: -90vmax 0 0 -90vmax;
       animation: turn 150s linear infinite;
       will-change: transform;
     }
     @keyframes turn { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .stripes { animation: none; } }
 
     /* fades the stripes into the page below */
     .intro::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(rgba(20, 19, 25, 0), #141319 85%); }
-    .intro > div, .top { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 28px; }
 
+    .top, .layout-front, .more { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 28px; }
     .top { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; }
     .top a { color: var(--text); text-decoration: none; }
     .top a:hover { text-decoration: underline; }
     .top img { display: block; }
     .top nav { display: flex; gap: 26px; }
 
-    .intro .words { display: flex; align-items: flex-end; justify-content: space-between; min-height: 186px; padding-bottom: 30px; }
-    .words h1 { margin: 0; font-size: clamp(3.8rem, 7.2vw, 6rem); font-weight: 300; line-height: 0.9; letter-spacing: -0.045em; }
+    /* 12 columns. The second picture covers the lower left corner of the main one */
+    .layout-front { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; padding-top: 48px; }
+    .words { grid-area: 1 / 1 / 2 / 5; padding-top: 34px; }
+    .main-picture { grid-area: 1 / 5 / 3 / 13; margin-top: 100px; margin-right: calc(-1 * min(130px, max(28px, (100vw - 1280px) / 2 + 28px))); }
+    .second-picture { grid-area: 1 / 1 / 4 / 7; align-self: end; margin-top: 430px; }
+    .setup { grid-area: 3 / 7 / 4 / 13; padding: 34px 0 0 16px; }
+
+    .words h1 { margin: 0 0 18px; font-size: clamp(3.8rem, 7vw, 5.8rem); font-weight: 300; line-height: 0.9; letter-spacing: -0.045em; }
     .words h1 b { font-weight: 700; }
-    .words p { max-width: 17em; margin: 0 0 12px; font-size: 1.2rem; line-height: 1.35; }
-    .words p:last-child { margin: 0; }
-    .get { display: inline-block; margin-right: 16px; padding: 9px 17px; background: var(--accent); color: #1a1817; font-weight: 600; text-decoration: none; }
+    .words p { max-width: 17em; margin: 0 0 18px; font-size: 1.2rem; line-height: 1.35; }
+    .words a { white-space: nowrap; }
+    .get { display: inline-block; margin-right: 12px; padding: 9px 17px; background: var(--accent); color: #1a1817; font-weight: 600; text-decoration: none; }
     .get:hover { background: #ffc078; }
 
-    .big { position: relative; background: #000 center / cover; }
-    .big > img:first-child { display: block; width: 100%; height: auto; aspect-ratio: 1700 / 833; object-fit: cover; }
-    .fade { animation: fade 0.9s; }
-    @keyframes fade { from { opacity: 0; } }
+    .main-picture, .second-picture { position: relative; }
+    .second-picture { z-index: 1; }
+    .main-picture > img:first-child, .second-picture > img:first-child { display: block; width: 100%; height: auto; }
+    .second-picture > img:first-child { box-shadow: 0 0 0 8px #1a1528; }
 
-    /* the characters hold on to the top edge of the big picture */
+    /* the characters hold on to the top edge of the pictures */
     .peek { position: absolute; bottom: 100%; height: auto; }
-    .peek.pilot { left: 37.5%; width: 10.5%; transform: translateY(14.4%); }
-    .peek.fox { left: 50%; width: 16.5%; transform: translateY(9.4%); }
+    .pilot { left: 16%; width: 14.5%; transform: translateY(14.4%); }
+    .fox { left: 34%; width: 22.5%; transform: translateY(9.4%); }
+    .fox-2 { left: 4%; width: 27%; transform: translateY(9.4%); }
 
-    .small { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
-    .small button { padding: 0; border: 0; background: none; cursor: pointer; }
-    .small img { display: block; width: 100%; height: auto; opacity: 0.7; }
-    .small button:hover img, .small .on img { opacity: 1; }
-    .small .on { outline: 3px solid var(--accent); }
-    .home :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .setup ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .setup li { position: relative; margin: 0 0 12px; padding-left: 34px; font-size: 1.12rem; line-height: 1.45; counter-increment: step; }
+    .setup li::before { content: counter(step); position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+    .setup p { margin: 0; padding-left: 34px; color: var(--muted); }
 
-    .home main { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
-    .home h2 { margin-top: 88px; }
-    .presets figure img { width: 100%; height: auto; border-radius: 0; }
-    .where { display: flex; align-items: flex-end; gap: 40px; margin: 88px 0 56px; }
-    .where h2 { margin-top: 0; }
-    .where > div { max-width: 60ch; }
-    .where img { width: 190px; flex: none; }
-
-    @media (max-width: 1150px) {
-      .peek.pilot { left: 36%; width: 9%; }
-      .peek.fox { left: 46.5%; width: 13.5%; }
-    }
+    .more { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; align-items: center; margin-top: 88px; margin-bottom: 72px; }
+    .more .included { grid-column: 1 / 7; }
+    .more figure { grid-column: 8 / 13; margin: 0; }
+    .more .included p { font-size: 1.12rem; line-height: 1.6; }
+    .more figure img { display: block; width: 100%; height: auto; border-radius: 0; }
 
     @media (max-width: 900px) {
-      .intro > div, .top, .home main { padding-left: 16px; padding-right: 16px; }
+      .intro { --x: 50%; --y: 380px; }
+      .top, .layout-front, .more { padding-left: 16px; padding-right: 16px; }
       .top { padding-top: 14px; }
       .top nav { gap: 16px; }
-      .intro .words { display: block; padding-top: 32px; padding-bottom: 106px; }
-      .words h1 { margin-bottom: 14px; }
+      .layout-front, .more { display: block; }
+      .layout-front { padding-top: 34px; }
+      .words { padding: 0; }
       .words p { max-width: none; }
-      .stripes { top: 330px; }
-      .big > img:first-child { aspect-ratio: 4 / 3; }
-      .peek.pilot { left: 50%; width: 14%; }
-      .peek.fox { left: 68%; width: 22%; }
-      .small { gap: 6px; margin-top: 6px; }
-      .small img { aspect-ratio: 1; object-fit: cover; }
-      .presets .tab-list { flex-wrap: nowrap; overflow-x: auto; }
-      .presets .tab-list label { white-space: nowrap; }
-      .where { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
-      .where img { width: 130px; }
+      .main-picture { margin: 26vw -16px 0 0; }
+      .second-picture { width: 80%; margin-top: 21vw; }
+      .fox-2 { left: 8%; }
+      .setup { padding: 34px 0 0; }
+      .more { margin-top: 64px; }
+      .more figure { margin-top: 36px; }
     }
-
-    @media (max-width: 600px) {
-      .peek.pilot { left: 22%; width: 21%; }
-      .peek.fox { left: 47%; width: 33%; }
-    }
-
-    @media (prefers-reduced-motion: reduce) { .stripes, .fade { animation: none; } }
   </style>
 </head>
 <body class="home">
@@ -109,9 +102,9 @@
     <svg class="stripes" viewBox="-100 -100 200 200" aria-hidden="true">
       <radialGradient id="shade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100">
         <stop offset="0" stop-color="#cdbbff" stop-opacity="0.75"/>
-        <stop offset="0.2" stop-color="#8a6be0" stop-opacity="0.5"/>
-        <stop offset="0.55" stop-color="#6a4cc0" stop-opacity="0.25"/>
-        <stop offset="1" stop-color="#6a4cc0" stop-opacity="0"/>
+        <stop offset="0.17" stop-color="#8a6be0" stop-opacity="0.5"/>
+        <stop offset="0.46" stop-color="#6a4cc0" stop-opacity="0.25"/>
+        <stop offset="0.9" stop-color="#6a4cc0" stop-opacity="0"/>
       </radialGradient>
       <path fill="url(#shade)" d="M0 0L100 0L96.6 25.9ZM0 0L86.6 50L70.7 70.7ZM0 0L50 86.6L25.9 96.6ZM0 0L0 100L-25.9 96.6ZM0 0L-50 86.6L-70.7 70.7ZM0 0L-86.6 50L-96.6 25.9ZM0 0L-100 0L-96.6 -25.9ZM0 0L-86.6 -50L-70.7 -70.7ZM0 0L-50 -86.6L-25.9 -96.6ZM0 0L-0 -100L25.9 -96.6ZM0 0L50 -86.6L70.7 -70.7ZM0 0L86.6 -50L96.6 -25.9Z"/>
     </svg>
@@ -125,121 +118,50 @@
       </nav>
     </header>
 
-    <div class="words">
-      <h1><b>HLSL</b>ens</h1>
-      <div>
+    <div class="layout-front">
+      <div class="words">
+        <h1><b>HLSL</b>ens</h1>
         <p>Lens flares, bloom and tonemapping for Unreal&nbsp;Engine&nbsp;5</p>
-        <p><a class="get" href="https://www.fab.com/listings/c26661c8-1361-46d6-a72d-710aba5a2811">Get it on Fab</a> <a href="quick-start.html">Quick start</a></p>
+        <p><a class="get" href="https://www.fab.com/listings/c26661c8-1361-46d6-a72d-710aba5a2811">Get it on Fab</a> <a href="overview.html">Read the docs</a></p>
       </div>
-    </div>
 
-    <div>
-      <div class="big">
-        <img id="big" src="assets/pictures/neon.webp" alt="Yellow neon signs glowing on a dark street" width="1700" height="833">
+      <div class="main-picture">
+        <img src="assets/pictures/front-neon.webp" alt="Yellow neon signs glowing on a dark street" width="1600" height="998">
         <img class="peek pilot" src="assets/brand/pilot-peek.webp" alt="" width="341" height="261">
         <img class="peek fox" src="assets/brand/fox-peek.webp" alt="" width="540" height="397">
       </div>
-      <div class="small">
-        <button type="button" class="on" data-picture="neon"><img src="assets/pictures/neon-small.webp" alt="Yellow neon signs glowing on a dark street" width="480" height="235"></button>
-        <button type="button" data-picture="corridor"><img src="assets/pictures/corridor-small.webp" alt="A character in a corridor with bright stars and streaks on the lamps" width="480" height="235"></button>
-        <button type="button" data-picture="lantern"><img src="assets/pictures/lantern-small.webp" alt="A glowing lantern in front of a black and white farm" width="480" height="235"></button>
-        <button type="button" data-picture="city"><img src="assets/pictures/city-small.webp" alt="A wooden tower at night with color fringes on the neon signs" width="480" height="235"></button>
-        <button type="button" data-picture="windmill"><img src="assets/pictures/windmill-small.webp" alt="A windmill and wheat field with color fringes on the clouds" width="480" height="235"></button>
+
+      <div class="second-picture">
+        <img src="assets/pictures/front-corridor.webp" alt="A character in a corridor with bright stars and streaks on the lamps" width="1200" height="720">
+        <img class="peek fox-2" src="assets/brand/fox-peek-right.webp" alt="" width="540" height="397">
+      </div>
+
+      <div class="setup">
+        <ol>
+          <li>Enable HLSLens under <strong>Edit → Plugins</strong> and restart the editor.</li>
+          <li>Drag an <strong>Advanced Post Process Volume</strong> into your level.</li>
+          <li>Change what you want in its Details panel.</li>
+        </ol>
+        <p>Bloom, lens flares, halation and a light vignette are already on. Anything set to 0.0 is off and costs nothing. <a href="quick-start.html">Quick start</a></p>
       </div>
     </div>
   </div>
 
-  <main>
-    <section class="presets">
-      <h2>Lens flare presets</h2>
-      <p>Seven presets come with the plugin. This is the same corridor with each of them.</p>
-      <div class="tabs">
-        <input type="radio" name="preset" id="p1" checked>
-        <input type="radio" name="preset" id="p2">
-        <input type="radio" name="preset" id="p3">
-        <input type="radio" name="preset" id="p4">
-        <input type="radio" name="preset" id="p5">
-        <input type="radio" name="preset" id="p6">
-        <input type="radio" name="preset" id="p7">
-        <div class="tab-list">
-          <label for="p1">Classic Prime</label>
-          <label for="p2">Anamorphic Azure</label>
-          <label for="p3">Anamorphic Amber</label>
-          <label for="p4">Sci-Fi Anamorphic</label>
-          <label for="p5">Modern Hex</label>
-          <label for="p6">Diffraction Star</label>
-          <label for="p7">Star Filter</label>
-        </div>
-        <div class="tab-panels">
-          <figure><img src="assets/images/lens-flares/preset-classic-prime.webp" alt="A character in a corridor lit by glowing lamps, with the Classic Prime preset." width="2000" height="1048" loading="lazy"></figure>
-          <figure><img src="assets/images/lens-flares/preset-anamorphic-azure.webp" alt="The same corridor with the Anamorphic Azure preset. Every light has a blue-green horizontal streak." width="2000" height="1048" loading="lazy"></figure>
-          <figure><img src="assets/images/lens-flares/preset-anamorphic-amber.webp" alt="The same corridor with the Anamorphic Amber preset. The streaks are orange." width="2000" height="1048" loading="lazy"></figure>
-          <figure><img src="assets/images/lens-flares/preset-sci-fi-anamorphic.webp" alt="The same corridor with the Sci-Fi Anamorphic preset. Thin blue lines run through the brightest lights." width="2000" height="1048" loading="lazy"></figure>
-          <figure><img src="assets/images/lens-flares/preset-modern-hex.webp" alt="The same corridor with the Modern Hex preset. The ceiling light has a soft six-pointed star." width="2000" height="1048" loading="lazy"></figure>
-          <figure><img src="assets/images/lens-flares/preset-diffraction-star.webp" alt="The same corridor with the Diffraction Star preset. The ceiling light has a sharp star." width="2000" height="1048" loading="lazy"></figure>
-          <figure><img src="assets/images/lens-flares/preset-star-filter.webp" alt="The same corridor with the Star Filter preset. The ceiling light has many fine rays." width="2000" height="1048" loading="lazy"></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="where">
-      <img src="assets/brand/pilot.webp" alt="" width="300" height="277" loading="lazy">
-      <div>
-        <h2>Where to start</h2>
-        <p><a href="installation.html">Install it</a>, then follow the <a href="quick-start.html">quick start</a>. If you want to know what it costs first, see <a href="performance.html">performance</a>.</p>
-        <p>Questions or bugs: <a href="mailto:riipitud@gmail.com">riipitud@gmail.com</a></p>
-      </div>
-    </section>
+  <main class="more">
+    <div class="included">
+      <h2>What's in it</h2>
+      <p><a href="lens-flares.html">Lens flares</a> with seven presets, <a href="bloom.html">bloom</a>, <a href="halation.html">halation</a>, <a href="chromatic-aberration.html">chromatic aberration</a>, <a href="film-grain.html">film grain</a>, <a href="lens-distortion.html">lens distortion</a> and a <a href="vignette.html">vignette</a> that can also show where damage came from.</p>
+      <p>For color there is a second <a href="tonemapper.html">tonemapper</a> next to ACES, and <a href="lut-blending.html">LUT blending</a> by time of day or by distance.</p>
+      <p>Questions or bugs: <a href="mailto:riipitud@gmail.com">riipitud@gmail.com</a></p>
+    </div>
+    <figure>
+      <img src="assets/pictures/front-debug.webp" alt="The tonemapper debug overlay. It says Broken curve and explains that ToeEnd is above ShoulderStart." width="656" height="387" loading="lazy">
+      <figcaption>If you break the tonemapper curve, <code>r.HLSLens.Tonemapper.Debug 1</code> tells you which value to change.</figcaption>
+    </figure>
   </main>
 
   <footer class="site-footer">
     <p>HLSLens by Riipitud. All pictures were captured in Unreal Engine 5, characters and scenes are not included. <a href="about.html">Contact and privacy</a></p>
   </footer>
-
-  <script>
-    // Click a small picture to see it large. They also change on their own.
-
-    var EVERY = 7000;            // milliseconds
-    var AFTER_CLICK = 20000;     // leave a picture alone longer if someone chose it
-
-    var big = document.getElementById('big');
-    var buttons = document.querySelectorAll('.small button');
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var now = 0, wanted = 0, timer;
-
-    function show(i, wait) {
-      clearTimeout(timer);
-      wanted = i;
-      var img = new Image();
-      img.onload = function () {
-        if (wanted !== i) return;                 // something else was clicked meanwhile
-        if (i !== now) {
-          buttons[now].classList.remove('on');
-          buttons[i].classList.add('on');
-          big.parentNode.style.backgroundImage = 'url(' + big.src + ')';    // the old one stays behind while the new one fades in
-          big.src = img.src;
-          big.alt = buttons[i].firstChild.alt;
-          big.classList.remove('fade');
-          void big.offsetWidth;
-          big.classList.add('fade');
-          now = i;
-        }
-        later(wait);
-      };
-      img.src = 'assets/pictures/' + buttons[i].dataset.picture + '.webp';
-    }
-
-    function later(wait) {
-      clearTimeout(timer);
-      if (!still) timer = setTimeout(function () {
-        if (document.hidden) later(wait); else show((now + 1) % buttons.length, EVERY);
-      }, wait);
-    }
-
-    buttons.forEach(function (b, i) {
-      b.addEventListener('click', function () { show(i, AFTER_CLICK); });
-    });
-    later(EVERY);
-  </script>
 </body>
 </html>
