@@ -11,7 +11,7 @@ docs/
 ├── style.css           All styling (colours are at the top)
 ├── figures.js          Before/after sliders
 └── assets/
-    ├── brand/          Logo and characters
+    ├── brand/          Logo, characters and the rings behind the front page
     ├── pictures/       Pictures for the front page (the front- files)
     ├── fonts/          IBM Plex Sans and Mono (SIL Open Font License)
     ├── favicon.png
