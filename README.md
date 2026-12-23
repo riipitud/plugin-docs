@@ -61,6 +61,6 @@ number in `style.css?v=4` on every page so visitors get the new one right away.
 
 Don't delete or rename a CSS, JS or image file in the same upload that stops using it. GitHub
 Pages can serve the old page for a few minutes, and that page still needs the old files.
-`home.css`, `home.js`, `assets/collage/`, `assets/brand/pilot.webp`, `goggles.svg`,
+`home.css`, `home.js`, `assets/collage/`, `assets/brand/pilot.webp`, `fox-peek-right.webp`, `goggles.svg`,
 `favicon.svg`, `assets/pictures/front-debug.webp` and the files in
 `assets/pictures/` that don't start with `front-` are waiting to be deleted for that reason.
